@@ -1,0 +1,115 @@
+/* Archivo generado por scripts/build-tokens.mjs desde design/tokens.json. No lo edites a mano. */
+
+:root {
+  /* Color */
+  --paper: #F3EFE6;
+  --paper-light: #FBF9F4;
+  --ink: #1B1E2B;
+  --ink-muted: #494C5B;
+  --brown: #8B5E40;
+  --night: #1C2140;
+  --gold: #B8913F;
+  --gold-light: #E0BF73;
+  --line: #C9C4B6;
+  --stone: #8A8577;
+  --olive: #3F5E45;
+  --brick: #9B3426;
+  --rule: rgba(184, 145, 63, 0.35);
+  --bg: var(--paper);
+  --surface: var(--paper-light);
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --action: var(--brown);
+  --on-action: var(--paper);
+  --field-border: var(--stone);
+  --focus: var(--brown);
+  --bg-dark: var(--night);
+  --text-on-dark: var(--paper);
+  --accent-on-dark: var(--gold-light);
+  --focus-on-dark: var(--gold-light);
+  --focus-on-action: var(--paper);
+  --divider-on-dark: rgba(224, 191, 115, 0.35);
+  --veil: rgba(28, 33, 64, 0.66);
+  --success: var(--olive);
+  --error: var(--brick);
+  --institutional: var(--night);
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 88px;
+
+  /* Radios */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-round: 50%;
+
+  /* Maquetación */
+  --gutter: 24px;
+  --gutter-wide: 24px;
+  --section-y: 64px;
+  --container: 1240px;
+  --target-min: 44px;
+
+  /* Familias */
+  --font-sans: "Commissioner", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Commissioner Flared", Optima, Candara, system-ui, sans-serif;
+
+  /* Estilos de texto: tamaño, interlineado y peso */
+  --text-display-1: 72px;
+  --leading-display-1: 1.06;
+  --weight-display-1: 400;
+  --tracking-display-1: -0.005em;
+  --text-display-2: 44px;
+  --leading-display-2: 1.12;
+  --weight-display-2: 400;
+  --tracking-display-2: -0.005em;
+  --text-heading: 22px;
+  --leading-heading: 1.25;
+  --weight-heading: 500;
+  --tracking-heading: -0.005em;
+  --text-section-title: 16px;
+  --leading-section-title: 1.3;
+  --weight-section-title: 500;
+  --tracking-section-title: 0.08em;
+  --text-lead: 20px;
+  --leading-lead: 1.5;
+  --weight-lead: 400;
+  --text-quote: 22px;
+  --leading-quote: 1.45;
+  --weight-quote: 400;
+  --text-cite: 14px;
+  --leading-cite: 1.4;
+  --weight-cite: 400;
+  --tracking-cite: 0.04em;
+  --text-body: 16px;
+  --leading-body: 1.6;
+  --weight-body: 400;
+  --text-small: 15px;
+  --leading-small: 1.55;
+  --weight-small: 400;
+  --text-button: 14px;
+  --leading-button: 1.2;
+  --weight-button: 500;
+  --text-overline: 12px;
+  --leading-overline: 1.4;
+  --weight-overline: 400;
+  --tracking-overline: 0.1em;
+  --text-caption: 13px;
+  --leading-caption: 1.45;
+  --weight-caption: 400;
+  --text-seal: 13px;
+  --leading-seal: 1.1;
+  --weight-seal: 500;
+  --text-chip: 12px;
+  --leading-chip: 1.2;
+  --weight-chip: 500;
+  --tracking-chip: 0.05em;
+}

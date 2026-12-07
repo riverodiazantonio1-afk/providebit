@@ -6,6 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CookieConsent } from "./components/CookieConsent";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteNav } from "./components/SiteNav";
+import "./tokens.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

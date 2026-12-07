@@ -55,7 +55,7 @@ export default function Home() {
           <h1>Asociación Cultural Providebit</h1>
           <p className="heroText">Damos sostén a proyectos apostólicos que ayudan a conocer la Palabra de Dios, ponerla por obra y transmitir su amor a los demás.</p>
           <div className="actions">
-            <a className="button buttonPrimary" href="#hacer-posible">Hacer una donación</a>
+            <a className="button buttonLight" href="#hacer-posible">Hacer una donación</a>
             <a className="button buttonGhost" href="/contacto">Contactar</a>
           </div>
         </div>
