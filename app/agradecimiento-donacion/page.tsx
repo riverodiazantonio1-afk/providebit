@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "../components/PageHeader";
+import { ArrowIcon } from "../components/icons";
 import { site } from "../lib/site";
 
 // Página a la que Stripe redirige tras completar una donación.
@@ -35,7 +36,6 @@ export default function AgradecimientoDonacion() {
   return (
     <main>
       <PageHeader
-        label="Gracias de corazón"
         title="Gracias por tu donación."
         text="Tu aportación ayuda a que los proyectos que acompaña Providebit den su primer paso. Que Dios te lo pague."
       />
@@ -49,7 +49,7 @@ export default function AgradecimientoDonacion() {
       </section>
 
       <section className="section thanksSteps">
-        <p className="sectionLabel">Y ahora</p>
+        <h2 className="thanksStepsTitle">Y ahora.</h2>
         <div className="serviceGrid">
           {nextSteps.map((step, index) => (
             <article className="service" key={step.title}>
@@ -62,16 +62,13 @@ export default function AgradecimientoDonacion() {
       </section>
 
       <section className="section thanksFollow">
-        <div>
-          <p className="sectionLabel">Sigue cerca</p>
-          <h2>Conoce de cerca lo que haces posible.</h2>
-        </div>
+        <h2>Conoce de cerca lo que haces posible.</h2>
         <div className="thanksFollowContent">
           <p>Puedes seguir el día a día de algunos de los proyectos en sus propias webs, o volver al inicio para conocerlos todos.</p>
           <div className="actions">
             {projectLinks.map((link) => (
               <a key={link.href} className="button buttonPrimary" href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label} <span>→</span>
+                {link.label} <ArrowIcon />
               </a>
             ))}
           </div>

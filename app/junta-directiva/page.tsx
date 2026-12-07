@@ -13,14 +13,12 @@ export default function JuntaDirectiva() {
   return (
     <main>
       <PageHeader
-        label="Las personas"
         title="Junta directiva."
         text="Conoce a las personas que sirven y acompañan la misión de Providebit."
       />
 
       <section className="section boardSection">
         <SectionHeading
-          label="Quiénes somos"
           title="Al servicio de estas obras."
           text="Somos una asociación pequeña, con nombre y rostro, puesta al servicio de los proyectos que acogemos."
         />

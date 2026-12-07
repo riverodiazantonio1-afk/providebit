@@ -1,5 +1,6 @@
 import { ProjectCard, type Project } from "./components/ProjectCard";
 import { SectionHeading } from "./components/SectionHeading";
+import { ArrowIcon } from "./components/icons";
 import { site } from "./lib/site";
 
 const projects: Project[] = [
@@ -43,8 +44,6 @@ const ways = [
   { title: "Conferencias y eventos", text: "Encuentros que reúnan, formen y envíen." },
 ];
 
-/** 1 → "01", 2 → "02"… */
-const number = (index: number) => String(index + 1).padStart(2, "0");
 
 export default function Home() {
   return (
@@ -52,23 +51,22 @@ export default function Home() {
       {/* Portada */}
       <header className="hero">
         <div className="heroContent">
-          <p className="sectionLabel light">Asociación cultural sin ánimo de lucro · Legalmente constituida en Navarra</p>
           <h1>Asociación Cultural Providebit</h1>
           <p className="heroText">Damos sostén a proyectos apostólicos que ayudan a conocer la Palabra de Dios, ponerla por obra y transmitir su amor a los demás.</p>
           <div className="actions">
             <a className="button buttonLight" href="#hacer-posible">Hacer una donación</a>
             <a className="button buttonGhost" href="/contacto">Contactar</a>
           </div>
+          <p className="heroNote">Asociación cultural sin ánimo de lucro, legalmente constituida en Navarra.</p>
         </div>
-        <a className="scrollCue" href="#proyectos">Proyectos <span>↓</span></a>
+        <a className="scrollCue" href="#proyectos">Proyectos <ArrowIcon direction="down" /></a>
       </header>
 
       {/* Proyectos */}
       <section className="section projects" id="proyectos">
         <SectionHeading
-          label="Curso 2026–2027"
           title="Proyectos apostólicos en desarrollo."
-          text="Cuatro iniciativas que queremos sacar adelante durante el próximo curso."
+          text="Cuatro iniciativas que queremos sacar adelante durante el curso 2026–2027."
         />
         <div className="projectGrid">
           {projects.map((project) => <ProjectCard key={project.title} {...project} />)}
@@ -76,13 +74,12 @@ export default function Home() {
         <p className="projectNote">Bajo tu manto está promovido por uno de los socios de la asociación. Providebit lo acompaña respetando su identidad y su propósito propio.</p>
         <div className="projectsCta">
           <p>Si quieres ayudar a que alguno de estos proyectos dé su primer paso, puedes hacer una aportación.</p>
-          <a className="button buttonPrimary" href="#hacer-posible">Hacer una donación <span>→</span></a>
+          <a className="button buttonPrimary" href="#hacer-posible">Hacer una donación <ArrowIcon /></a>
         </div>
       </section>
 
       {/* La asociación */}
       <section className="section intro" id="asociacion">
-        <p className="sectionLabel">Nuestra razón de ser</p>
         <div className="introGrid">
           <h2>Conocer la Palabra, confiar en ella y ponerla por obra.</h2>
           <div>
@@ -100,14 +97,12 @@ export default function Home() {
       {/* Principios */}
       <section className="section principles">
         <div className="principlesIntro">
-          <p className="sectionLabel">Lo que nos guía</p>
           <h2>Una fe que toma forma en la cultura.</h2>
           <p>Queremos dar a otras personas oportunidades reales para conocer la tradición espiritual cristiana, al Dios Amor y todo lo que alimenta la fe.</p>
         </div>
         <div className="principleList">
-          {principles.map((principle, index) => (
+          {principles.map((principle) => (
             <article className="principle" key={principle.title}>
-              <span>{number(index)}</span>
               <div>
                 <h3>{principle.title}</h3>
                 <p>{principle.text}</p>
@@ -120,16 +115,13 @@ export default function Home() {
 
       {/* Misión y visión */}
       <section className="section mission">
-        <p className="sectionLabel">Misión y visión</p>
         <div className="missionGrid">
           <article>
-            <span>Misión</span>
-            <h2>Formar y acompañar</h2>
+            <h2><span>Misión:</span> formar y acompañar</h2>
             <p>A padres de familia, sacerdotes, laicos y consagrados para que vivan su vocación con mayor hondura y, a su vez, formen a otros.</p>
           </article>
           <article>
-            <span>Visión</span>
-            <h2>Ser fieles a la promesa</h2>
+            <h2><span>Visión:</span> ser fieles a la promesa</h2>
             <p>La transformación pertenece al Señor de la historia. Nuestra parte es obedecer a su Palabra, servir con fidelidad y confiar en que Él proveerá lo necesario.</p>
           </article>
         </div>
@@ -138,7 +130,6 @@ export default function Home() {
       {/* La Sagrada Familia */}
       <section className="section jose">
         <div>
-          <p className="sectionLabel">Nuestro modelo</p>
           <h2>La Sagrada Familia: una obediencia que cambió el mundo.</h2>
           <p className="joseLead">La gran obra de la salvación creció en Nazaret, en el silencio fiel de Jesús, María y José. También las vocaciones pequeñas, vividas con obediencia y formación, pueden dar fruto mucho más allá de lo visible.</p>
           <div className="joseGrid">
@@ -161,14 +152,12 @@ export default function Home() {
       {/* Formas de servir */}
       <section className="section services">
         <SectionHeading
-          label="Distintas formas de servir"
           title="Una misma misión, obras diversas."
           text="Los proyectos pueden adoptar formas distintas, pero todos buscan dar a conocer a Dios y ayudar a poner su Palabra por obra."
         />
         <div className="serviceGrid">
-          {ways.map((way, index) => (
+          {ways.map((way) => (
             <article className="service" key={way.title}>
-              <span>{number(index)}</span>
               <h3>{way.title}</h3>
               <p>{way.text}</p>
             </article>
@@ -178,15 +167,12 @@ export default function Home() {
 
       {/* Donaciones */}
       <section className="section support" id="hacer-posible">
-        <div>
-          <p className="sectionLabel light">Colabora</p>
-          <h2>Haz posible estos proyectos.</h2>
-        </div>
+        <h2>Haz posible estos proyectos.</h2>
         <div className="supportContent">
           <p className="supportLead">Si alguna de estas iniciativas resuena en tu corazón, tu aportación puede ayudar a que dé su primer paso.</p>
           <p>También puedes contactar con nosotros para ofrecer tiempo, conocimientos, contactos o cualquier otro tipo de ayuda. Estamos aquí para escucharte.</p>
           <div className="actions">
-            <a className="button buttonLight" href={site.donationUrl}>Quiero donar <span>→</span></a>
+            <a className="button buttonLight" href={site.donationUrl}>Quiero donar <ArrowIcon /></a>
             <a className="button buttonGhost" href="/contacto">Contactar</a>
           </div>
           <p className="supportNote">Actualmente, las aportaciones a Providebit no dan derecho a deducción fiscal.</p>
