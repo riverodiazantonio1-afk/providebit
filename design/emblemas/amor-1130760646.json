@@ -1,0 +1,13 @@
+{
+ "prompt": "A heart pierced across by a thorny branch, with a small flame rising from its top. Style: a single flat emblem, solid silhouette in one color (warm gold #B8913F) on a plain off-white background (#F3EFE6). Organic, slightly hand-cut shapes like a linocut or papercut, tapered thorny branches, overlapping parts separated by a thin gap of background color. No gradients, no shading, no outlines, no text, no frame. Centered, generous margin, crisp edges. Christian iconography, elegant and sober, not cartoonish.",
+ "negativo": "text, letters, watermark, logo, signature, deformed hands, extra fingers, blurry, lowres",
+ "modelo": "z-image-turbo (q8)",
+ "semilla": 1130760646,
+ "pasos": 9,
+ "tamano": [
+  1024,
+  1024
+ ],
+ "fecha": "2026-12-08",
+ "licencia_modelo": "Z-Image-Turbo (Tongyi-MAI): Apache 2.0"
+}
