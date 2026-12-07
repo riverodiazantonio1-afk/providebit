@@ -18,7 +18,8 @@ export default function JuntaDirectiva() {
         text="Conoce a las personas que sirven y acompañan la misión de Providebit."
       />
 
-      <section className="section boardSection">
+      <section className="block boardSection">
+        <div className="container">
         <SectionHeading
           label="Quiénes somos"
           title="Al servicio de estas obras."
@@ -43,6 +44,7 @@ export default function JuntaDirectiva() {
               </a>
             </article>
           ))}
+        </div>
         </div>
       </section>
     </main>

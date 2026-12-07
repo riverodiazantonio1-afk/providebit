@@ -9,6 +9,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
     <main>
       <PageHeader label="Información legal" title={page.title} text={page.intro} />
 
+      <div className="container">
       <article className="legalContent">
         <aside className="legalNote">{page.update}</aside>
 
@@ -30,6 +31,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
           la <Link href="/politica-cookies">Política de cookies</Link>.
         </p>
       </article>
+      </div>
     </main>
   );
 }

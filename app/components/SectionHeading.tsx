@@ -1,14 +1,12 @@
-// Encabezado de sección: etiqueta y título a la izquierda, texto breve a la derecha.
+// Encabezado de sección: titular en siete columnas y frase de apoyo alineada a su base.
+// `label` se conserva por compatibilidad, pero ya no se muestra como antetítulo.
 
 type Props = { label: string; title: string; text: string };
 
-export function SectionHeading({ label, title, text }: Props) {
+export function SectionHeading({ title, text }: Props) {
   return (
-    <div className="sectionHeading">
-      <div>
-        <p className="sectionLabel">{label}</p>
-        <h2>{title}</h2>
-      </div>
+    <div className="headSplit">
+      <h2>{title}</h2>
       <p>{text}</p>
     </div>
   );

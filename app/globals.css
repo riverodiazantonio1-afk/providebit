@@ -115,11 +115,7 @@ p { text-wrap: pretty; }
 /* Foco de teclado: anillo de 2 px en brown con 2 px de separación */
 :focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
 
-/* Etiqueta sobre los títulos: misma letra que el texto, un paso menor, en minúsculas y sin espaciar */
-.sectionLabel { color: var(--brown); font-size: var(--text-small); font-weight: 500; margin-bottom: var(--space-4); }
-.sectionLabel.light { color: var(--gold-light); }
-
-.lead { font: 400 var(--text-lead)/1.5 var(--font-sans); margin-bottom: 20px; }
+.lead { font: 400 var(--text-lead)/1.5 var(--font-sans); }
 
 /* Botones */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -134,15 +130,6 @@ p { text-wrap: pretty; }
 
 /* Espaciado común de las secciones */
 .section { padding: var(--section-y) var(--gutter); }
-
-/* Encabezado de sección (título a la izquierda, texto a la derecha) */
-.sectionHeading { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--rule); }
-.sectionHeading h2 { max-width: 680px; }
-.sectionHeading > p { max-width: 300px; font-size: 15px; color: var(--ink-muted); }
-
-@media (max-width: 800px) {
-  .sectionHeading { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
-}
 
 /* ==========================================================================
    Menú principal
@@ -337,86 +324,86 @@ p { text-wrap: pretty; }
 
 
 /* ==========================================================================
-   Páginas interiores
+   Páginas interiores: mismo contenedor, retícula y escala que la portada
    ========================================================================== */
 
-/* Página de agradecimiento por donación */
-.thanksNote { padding-block: clamp(56px, 7vw, 90px); padding-inline: var(--gutter-wide); }
-.thanksNote .lead { max-width: 640px; font-style: italic; }
-.thanksSignature { font: 500 24px/1.2 var(--font-display); letter-spacing: -.005em; }
-.thanksSignature span { display: block; margin-top: 6px; color: var(--brown); font: 400 var(--text-small) var(--font-sans); }
-.thanksSteps { background: var(--cream-light); border-block: 1px solid var(--gray-light); }
-.thanksFollow { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(300px, .9fr); gap: clamp(40px, 8vw, 120px); align-items: end; }
-.thanksFollowContent { display: grid; gap: 22px; color: var(--ink-muted); }
-.thanksFollowContent a:not(.button) { color: var(--brown); }
+/* Cabecera oscura: titular grande sobre ink-dark, la etiqueta debajo como dato */
+.pageHeader { padding-block: clamp(96px, 11vw, 160px) clamp(72px, 8vw, 112px); background: var(--ink-dark); color: var(--cream); }
+.pageHeaderInner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--columns-gap); }
+.pageHeader h1 { grid-column: 1 / span 9; max-width: 18ch; }
+.pageHeaderText { grid-column: 1 / span 7; margin-top: var(--space-6); max-width: 44ch; color: var(--cream); font: 400 var(--text-lead)/1.5 var(--font-sans); }
+.pageHeaderMeta { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 64px); padding-top: var(--space-4); border-top: 1px solid var(--gold-rule); color: var(--gold-light); font-size: var(--text-small); }
 
-@media (max-width: 800px) {
-  .thanksFollow { grid-template-columns: 1fr; }
-}
-
-/* Cabecera oscura de las páginas interiores */
-.pageHeader { padding: clamp(var(--space-9), 11vw, 150px) var(--gutter-wide); background: var(--ink-dark); color: var(--cream); }
-.pageHeader > * { max-width: 780px; }
-.pageHeader .sectionLabel { color: var(--gold-light); }
-.pageHeader h1 { font-size: clamp(36px, 4.8vw, 60px); }
-.pageHeaderText { margin-top: var(--space-6); max-width: 590px; color: var(--cream); font: 400 var(--text-lead)/1.5 var(--font-sans); }
-
-/* Contacto */
-.contactContent { display: grid; grid-template-columns: minmax(260px, .78fr) minmax(360px, 1fr); gap: clamp(45px, 11vw, 150px); padding: clamp(var(--space-9), 11vw, 140px) var(--gutter-wide); }
-.contactAside h2 { font-size: clamp(28px, 3vw, 38px); }
-.contactAside p { margin-top: 18px; color: var(--ink-muted); }
-.contactAside a { color: var(--brown); }
-.contactForm { display: grid; gap: 22px; }
-.contactForm label { display: grid; gap: var(--space-2); font-size: 13px; font-weight: 500; }
-.contactForm input,
-.contactForm textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--gray-light); border-radius: var(--radius-xs); background: var(--cream-light); color: var(--ink); font: 400 16px/1.5 var(--font-sans); }
-.contactForm textarea { resize: vertical; }
-.contactForm input:focus,
-.contactForm textarea:focus { outline: 2px solid var(--brown); outline-offset: 2px; }
-.contactForm .button { justify-self: start; margin-top: 3px; cursor: pointer; }
-.formNote { margin-top: -8px; font-size: 13px; color: var(--ink-muted); }
-
-@media (max-width: 800px) {
-  .pageHeader, .contactContent { padding-inline: 24px; }
-  .contactContent { grid-template-columns: 1fr; gap: 42px; }
-}
-
-/* Junta directiva */
+/* Junta directiva: cuatro retratos en la retícula, sin cajas */
 .boardSection { background: var(--cream-light); }
-.boardGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-8); border-top: 1px solid var(--rule); }
-.boardMember { position: relative; min-height: 210px; padding: 28px 0 8px; }
-/* Línea vertical entre columnas, centrada en el hueco */
-.boardMember:not(:last-child)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--gray-light); }
+.boardGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4vw, 56px) var(--columns-gap); }
+.boardMember { display: flex; flex-direction: column; }
 .boardPhoto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; background: var(--ink-dark); border-radius: var(--radius-sm); }
-.boardMember h3 { margin: 22px 0 7px; }
+.boardMember h3 { margin: var(--space-5) 0 var(--space-1); font-size: var(--text-title); }
 .boardMember p { color: var(--brown); font-size: var(--text-small); font-weight: 500; }
-.boardLinkedin { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 14px; border: 1px solid var(--gray-light); border-radius: var(--radius-round); color: var(--brown); transition: background .2s, color .2s, border-color .2s; }
+.boardLinkedin { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: var(--space-4); border: 1px solid var(--gray-light); border-radius: var(--radius-round); color: var(--brown); transition: background .2s ease, color .2s ease, border-color .2s ease; }
 .boardLinkedin:hover,
 .boardLinkedin:focus-visible { background: var(--brown); border-color: var(--brown); color: var(--cream); }
 
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .boardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .boardMember:nth-child(2)::after { display: none; }
-  .boardMember:nth-child(n + 3) { border-top: 1px solid var(--gray-light); }
 }
-@media (max-width: 500px) {
-  .boardGrid { grid-template-columns: 1fr; }
-  .boardMember { min-height: 0; padding: 22px 0; }
-  .boardMember + .boardMember { border-top: 1px solid var(--gray-light); }
-  .boardMember::after { display: none; }
-  .boardPhoto { max-width: 320px; }
+@media (max-width: 520px) {
+  .boardGrid { grid-template-columns: minmax(0, 1fr); }
+  .boardPhoto { max-width: 360px; }
 }
 
-/* Textos legales */
-.legalContent { max-width: 950px; margin: 0 auto; padding: clamp(60px, 9vw, 120px) 24px; }
-.legalNote { margin-bottom: 55px; padding: 18px 20px; border: 1px solid var(--gray-light); border-radius: var(--radius-sm); background: var(--cream-light); color: var(--ink-muted); }
-.legalContent section { margin-bottom: 42px; }
-.legalContent h2 { margin-bottom: 14px; font-size: clamp(24px, 2.6vw, 32px); }
+/* Contacto: texto en cinco columnas, formulario en las seis últimas */
+.contactContent { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--columns-gap); row-gap: var(--space-9); align-items: start; }
+.contactAside { grid-column: 1 / span 5; }
+.contactAside p { margin-top: var(--space-5); color: var(--ink-muted); }
+.contactAside a { color: var(--brown); }
+.contactForm { grid-column: 7 / -1; display: grid; gap: var(--space-6); }
+.contactForm label { display: grid; gap: var(--space-2); font-size: var(--text-small); font-weight: 500; }
+.contactForm input,
+.contactForm textarea { width: 100%; min-height: 52px; padding: 13px 16px; border: 1px solid var(--gray-light); border-radius: var(--radius-xs); background: var(--cream-light); color: var(--ink); font: 400 var(--text-body)/1.5 var(--font-sans); transition: border-color .2s ease; }
+.contactForm input:hover,
+.contactForm textarea:hover { border-color: var(--gray); }
+.contactForm textarea { resize: vertical; }
+.contactForm input:focus,
+.contactForm textarea:focus { outline: 2px solid var(--brown); outline-offset: 2px; border-color: var(--brown); }
+.contactForm input:user-invalid,
+.contactForm textarea:user-invalid { border-color: var(--brown); }
+.contactForm .button { justify-self: start; cursor: pointer; }
+.formNote { margin-top: calc(-1 * var(--space-3)); font-size: var(--text-caption); color: var(--ink-muted); }
+
+/* Agradecimiento por donación */
+.thanksPrayer { max-width: 22ch; font: italic 400 var(--text-display-s)/1.15 var(--font-sans); text-wrap: balance; }
+.thanksSignature { margin-top: var(--space-7); font: 500 var(--text-title)/1.2 var(--font-display); letter-spacing: -.005em; }
+.thanksSignature span { display: block; margin-top: var(--space-1); color: var(--brown); font: 400 var(--text-small) var(--font-sans); }
+.thanksSteps { background: var(--cream-light); border-block: 1px solid var(--gray-light); }
+.thanksStepsTitle { margin-bottom: clamp(40px, 5vw, 64px); }
+.serviceList3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.serviceList3 .service p { max-width: 36ch; }
+.thanksFollow { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--columns-gap); row-gap: var(--space-7); align-items: end; }
+.thanksFollow h2 { grid-column: 1 / span 6; }
+.thanksFollowContent { grid-column: 8 / -1; display: grid; gap: var(--space-5); color: var(--ink-muted); }
+.thanksFollowContent a:not(.button) { color: var(--brown); }
+
+/* Textos legales: una columna de lectura alineada a la izquierda de la retícula */
+.legalContent { max-width: 72ch; padding-block: clamp(64px, 8vw, 120px); }
+.legalNote { margin-bottom: var(--space-9); padding: var(--space-5) var(--space-6); border: 1px solid var(--gray-light); border-radius: var(--radius-sm); background: var(--cream-light); color: var(--ink-muted); }
+.legalContent section { margin-bottom: var(--space-8); }
+.legalContent h2 { margin-bottom: var(--space-4); font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .legalContent p,
-.legalContent li { color: var(--ink-muted); font-size: 16px; }
+.legalContent li { color: var(--ink-muted); }
 .legalContent ul { padding-left: 22px; }
-.legalContent li + li { margin-top: 8px; }
+.legalContent li + li { margin-top: var(--space-2); }
 .legalContent a { color: var(--brown); }
+
+@media (max-width: 960px) {
+  .pageHeader h1, .pageHeaderText,
+  .contactAside, .contactForm,
+  .thanksFollow h2, .thanksFollowContent { grid-column: 1 / -1; }
+  .serviceList3 { grid-template-columns: minmax(0, 1fr); }
+  .serviceList3 .service { padding: var(--space-6) 0; border-left: 0; }
+  .serviceList3 .service + .service { border-top: 1px solid var(--rule); }
+}
 
 /* ==========================================================================
    Pie de página

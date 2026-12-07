@@ -40,32 +40,33 @@ export default function AgradecimientoDonacion() {
         text="Tu aportación ayuda a que los proyectos que acompaña Providebit den su primer paso. Que Dios te lo pague."
       />
 
-      <section className="section thanksNote">
-        <p className="lead">Encomendamos tus intenciones en nuestra oración.</p>
-        <p className="thanksSignature">
-          Antonio Rivero Díaz
-          <span>Presidente de la Asociación Cultural Providebit</span>
-        </p>
-      </section>
-
-      <section className="section thanksSteps">
-        <p className="sectionLabel">Y ahora</p>
-        <div className="serviceGrid">
-          {nextSteps.map((step, index) => (
-            <article className="service" key={step.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))}
+      <section className="block thanksNote">
+        <div className="container">
+          <p className="thanksPrayer">Encomendamos tus intenciones en nuestra oración.</p>
+          <p className="thanksSignature">
+            Antonio Rivero Díaz
+            <span>Presidente de la Asociación Cultural Providebit</span>
+          </p>
         </div>
       </section>
 
-      <section className="section thanksFollow">
-        <div>
-          <p className="sectionLabel">Sigue cerca</p>
+      <section className="block thanksSteps">
+        <div className="container">
+          <h2 className="thanksStepsTitle">Y ahora</h2>
+          <ol className="serviceList serviceList3">
+            {nextSteps.map((step) => (
+              <li className="service" key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="block">
+        <div className="container thanksFollow">
           <h2>Conoce de cerca lo que haces posible.</h2>
-        </div>
         <div className="thanksFollowContent">
           <p>Puedes seguir el día a día de algunos de los proyectos en sus propias webs, o volver al inicio para conocerlos todos.</p>
           <div className="actions">
@@ -76,6 +77,7 @@ export default function AgradecimientoDonacion() {
             ))}
           </div>
           <p><Link href="/#proyectos">Ver todos los proyectos</Link> o <Link href="/contacto">colaborar de otra forma</Link>.</p>
+          </div>
         </div>
       </section>
     </main>
