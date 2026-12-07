@@ -31,7 +31,7 @@ export function ProjectCard({ title, description, image, imagePosition, link }: 
         <h3>{link ? <a href={link.href} target="_blank" rel="noopener noreferrer">{title}</a> : title}</h3>
         <p>{description}</p>
 
-        {link && <span className="projectMore">{link.label} <span aria-hidden="true">→</span></span>}
+        {link && <span className="projectMore">{link.label}</span>}
       </div>
     </article>
   );

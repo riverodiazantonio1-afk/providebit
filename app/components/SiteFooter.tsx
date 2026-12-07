@@ -14,7 +14,7 @@ export function SiteFooter() {
         </div>
         <p className="footerDetails">
           <strong>{site.name}</strong><br />
-          Asociación cultural legalmente constituida · Navarra, España<br />
+          Asociación cultural legalmente constituida en Navarra, España<br />
           Web: {site.domain}<br />
           Correo: <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>

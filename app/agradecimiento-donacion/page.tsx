@@ -71,11 +71,11 @@ export default function AgradecimientoDonacion() {
           <div className="actions">
             {projectLinks.map((link) => (
               <a key={link.href} className="button buttonPrimary" href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label} <span>→</span>
+                {link.label}
               </a>
             ))}
           </div>
-          <p><Link href="/#proyectos">Ver todos los proyectos</Link> · <Link href="/contacto">Colaborar de otra forma</Link></p>
+          <p><Link href="/#proyectos">Ver todos los proyectos</Link> o <Link href="/contacto">colaborar de otra forma</Link>.</p>
         </div>
       </section>
     </main>

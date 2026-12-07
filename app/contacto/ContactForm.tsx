@@ -18,7 +18,7 @@ export function ContactForm() {
       <label>Nombre<input name="name" autoComplete="name" required /></label>
       <label>Correo electrónico<input name="email" type="email" autoComplete="email" required /></label>
       <label>¿En qué podemos ayudarte?<textarea name="message" rows={6} required /></label>
-      <button className="button buttonPrimary" type="submit">Enviar mensaje <span>→</span></button>
+      <button className="button buttonPrimary" type="submit">Enviar mensaje</button>
       <p className="formNote">Al enviar se abrirá tu aplicación de correo con el mensaje preparado.</p>
     </form>
   );

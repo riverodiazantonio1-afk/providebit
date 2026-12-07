@@ -52,7 +52,7 @@ export default function Home() {
       {/* Portada */}
       <header className="hero">
         <div className="heroContent">
-          <p className="sectionLabel light">Asociación cultural sin ánimo de lucro · Legalmente constituida en Navarra</p>
+          <p className="sectionLabel light">Asociación cultural sin ánimo de lucro, legalmente constituida en Navarra</p>
           <h1>Asociación Cultural Providebit</h1>
           <p className="heroText">Damos sostén a proyectos apostólicos que ayudan a conocer la Palabra de Dios, ponerla por obra y transmitir su amor a los demás.</p>
           <div className="actions">
@@ -60,7 +60,7 @@ export default function Home() {
             <a className="button buttonGhost" href="/contacto">Contactar</a>
           </div>
         </div>
-        <a className="scrollCue" href="#proyectos">Proyectos <span>↓</span></a>
+        <a className="scrollCue" href="#proyectos">Ver los proyectos</a>
       </header>
 
       {/* Proyectos */}
@@ -76,7 +76,7 @@ export default function Home() {
         <p className="projectNote">Bajo tu manto está promovido por uno de los socios de la asociación. Providebit lo acompaña respetando su identidad y su propósito propio.</p>
         <div className="projectsCta">
           <p>Si quieres ayudar a que alguno de estos proyectos dé su primer paso, puedes hacer una aportación.</p>
-          <a className="button buttonPrimary" href="#hacer-posible">Hacer una donación <span>→</span></a>
+          <a className="button buttonPrimary" href="#hacer-posible">Hacer una donación</a>
         </div>
       </section>
 
@@ -186,7 +186,7 @@ export default function Home() {
           <p className="supportLead">Si alguna de estas iniciativas resuena en tu corazón, tu aportación puede ayudar a que dé su primer paso.</p>
           <p>También puedes contactar con nosotros para ofrecer tiempo, conocimientos, contactos o cualquier otro tipo de ayuda. Estamos aquí para escucharte.</p>
           <div className="actions">
-            <a className="button buttonLight" href={site.donationUrl}>Quiero donar <span>→</span></a>
+            <a className="button buttonLight" href={site.donationUrl}>Quiero donar</a>
             <a className="button buttonGhost" href="/contacto">Contactar</a>
           </div>
           <p className="supportNote">Actualmente, las aportaciones a Providebit no dan derecho a deducción fiscal.</p>
