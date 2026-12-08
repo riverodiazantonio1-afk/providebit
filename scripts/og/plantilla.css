@@ -1,0 +1,12 @@
+@font-face { font-family: "Commissioner"; src: url("../../public/fonts/Commissioner.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Commissioner"; src: url("../../public/fonts/Commissioner-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Commissioner Flared"; src: url("../../public/fonts/CommissionerFlared.woff2") format("woff2"); font-weight: 100 900; }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: "Commissioner", sans-serif; color: #F3EFE6; background: #1C2140; }
+.tarjeta { position: relative; width: 1200px; height: 630px; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+.logo { height: 58px; width: auto; align-self: flex-start; }
+h1 { font: 400 66px/1.06 "Commissioner Flared", sans-serif; letter-spacing: -.01em; max-width: 760px; }
+p { font-size: 27px; line-height: 1.4; max-width: 700px; }
+.pie { display: flex; align-items: center; gap: 18px; font-size: 22px; color: #E0BF73; letter-spacing: .04em; }
+.pie::before { content: ""; width: 48px; border-top: 2px solid #E0BF73; }
