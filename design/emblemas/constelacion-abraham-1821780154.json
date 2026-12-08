@@ -1,0 +1,13 @@
+{
+ "prompt": "A night sky of scattered small stars of different sizes, a few of them joined by very thin lines into a quiet constellation, Genesis 15:5. Stars in light gold #E0BF73 on a deep night-blue background #1C2140. Flat, linocut style, no moon, no landscape, no gradients, no text. Elegant and sober, no frame.",
+ "negativo": "text, letters, watermark, logo, signature, deformed hands, extra fingers, blurry, lowres",
+ "modelo": "z-image-turbo (q8)",
+ "semilla": 1821780154,
+ "pasos": 9,
+ "tamano": [
+  1456,
+  816
+ ],
+ "fecha": "2026-12-08",
+ "licencia_modelo": "Z-Image-Turbo (Tongyi-MAI): Apache 2.0"
+}

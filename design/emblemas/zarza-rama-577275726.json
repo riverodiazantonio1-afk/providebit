@@ -1,0 +1,13 @@
+{
+ "prompt": "A single long horizontal golden thorny branch with a few small leaves, like a decorative border, gold #B8913F on off-white #F3EFE6, linocut style, lots of empty space above and below. Flat solid silhouette, no gradients, no shading, no outlines, no text, no frame, crisp edges.",
+ "negativo": "text, letters, watermark, logo, signature, deformed hands, extra fingers, blurry, lowres",
+ "modelo": "z-image-turbo (q8)",
+ "semilla": 577275726,
+ "pasos": 9,
+ "tamano": [
+  1456,
+  816
+ ],
+ "fecha": "2026-12-08",
+ "licencia_modelo": "Z-Image-Turbo (Tongyi-MAI): Apache 2.0"
+}
