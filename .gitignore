@@ -45,3 +45,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# generado por scripts/campanas.mjs al publicar
+/public/campanas/

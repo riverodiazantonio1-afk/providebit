@@ -5,6 +5,9 @@ import { Emblem, type EmblemName } from "./components/Emblem";
 import { Sello } from "./components/Sello";
 import { Credencial } from "./components/Credencial";
 import { site } from "./lib/site";
+import { euros, progreso } from "./lib/campanas";
+
+const dolindo = progreso("don-dolindo");
 
 const projects: Project[] = [
   {
@@ -35,8 +38,9 @@ const projects: Project[] = [
     title: "Editorial Providebit",
     sello: "contenidos",
     selloTilt: 7,
-    description: "Edición de obras que alimentan una vida cristiana profunda, comenzando por Don Dolindo Ruotolo.",
+    description: "Edición de obras que alimentan una vida cristiana profunda, comenzando por el comentario de Don Dolindo Ruotolo a los cuatro Evangelios.",
     image: "/images/lectura-formacion.jpg",
+    link: { href: "/don-dolindo/", label: "Ver la campaña", platform: "campana" },
   },
 ];
 
@@ -210,6 +214,12 @@ export default function Home() {
           <div className="actions">
             <a className="button buttonLight" href={site.donationUrl}>Quiero donar <ArrowIcon /></a>
             <a className="button buttonGhost" href="/contacto">Contactar</a>
+          </div>
+          <div className="campanaHome">
+            <p>Campaña abierta: <a href="/don-dolindo/">los Evangelios de Don Dolindo</a>, {euros(dolindo.recaudado)} de {euros(dolindo.objetivo)}.</p>
+            <div className="metaBar" role="progressbar" aria-label="Recaudado para los Evangelios de Don Dolindo" aria-valuemin={0} aria-valuemax={dolindo.objetivo} aria-valuenow={dolindo.recaudado}>
+              <span style={{ width: `${dolindo.porcentaje}%` }} />
+            </div>
           </div>
           <p className="supportNote">Actualmente, las aportaciones a Providebit no dan derecho a deducción fiscal.</p>
         </div>

@@ -51,6 +51,25 @@ Piezas de la credencial: `app/components/Sello.tsx`, `Credencial.tsx`, `Emblem.t
 - **Añadir o editar un proyecto**: lista `projects` en `app/page.tsx`. Si el proyecto tiene web, añade `link` y la tarjeta enlazará a ella.
 - **Miembros de la junta**: lista `board` en `app/junta-directiva/page.tsx`.
 - **Textos legales**: `app/lib/legal.tsx`.
+- **Campañas de donación** (p. ej. `/don-dolindo/`): objetivo, enlace de pago de Stripe y
+  aportaciones recibidas por otras vías en `data/campanas.json`.
+
+### Contador de donaciones
+
+GitHub Pages solo sirve archivos estáticos, así que el total no se calcula en la web:
+cada 15 minutos GitHub Actions ejecuta `scripts/campanas.mjs`, que suma en Stripe los
+pagos completados con el enlace de pago de cada campaña (`enlacePago`) más
+`otrasAportaciones`, y vuelve a publicar la web solo si el total ha cambiado.
+
+Requisitos:
+
+1. En Stripe, un **enlace de pago propio de la campaña** («el cliente elige el importe»,
+   redirigiendo a `https://providebit.es/agradecimiento-donacion/`). Su URL va en `enlacePago`.
+2. Una **clave restringida** de Stripe con permiso de *lectura* en «Checkout Sessions» y
+   «Payment Links», guardada en GitHub como secreto `STRIPE_KEY`
+   (Settings → Secrets and variables → Actions).
+
+Las devoluciones no se restan automáticamente: si hay alguna, ajusta `otrasAportaciones`.
 
 ## Publicación
 
