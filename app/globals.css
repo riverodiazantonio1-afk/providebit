@@ -569,3 +569,4 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .campanaHome p { margin: 0 !important; }
 .campanaHome .metaBar { flex: 1 1 160px; background: rgba(243, 239, 230, .25); border-color: rgba(243, 239, 230, .45); }
 .campanaHome a { color: var(--paper); font-weight: 600; }
+.metaNote { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; line-height: 1.45; }

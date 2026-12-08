@@ -28,7 +28,7 @@ export default function DonDolindo() {
     <main>
       <PageHeader
         title="Los cuatro Evangelios, comentados por Don Dolindo."
-        text={`La primera obra de la Editorial Providebit. Necesitamos ${euros(meta.objetivo)} para que esta edición salga a la luz.`}
+        text={`La primera obra de la Editorial Providebit. Necesitamos ${euros(meta.necesario)} para que esta edición salga a la luz.`}
         aside={<Meta titulo={titulo} {...meta} className="pageHeaderMeta" />}
       />
 
@@ -55,7 +55,8 @@ export default function DonDolindo() {
           <h2>Ayúdanos a dar el primer paso.</h2>
         </div>
         <div className="supportContent">
-          <p className="supportLead">Con {euros(meta.objetivo)} podemos sacar adelante esta primera edición. Cualquier aportación, grande o pequeña, nos acerca a la meta.</p>
+          <p className="supportLead">Con {euros(meta.necesario)} podemos sacar adelante esta primera edición. Cualquier aportación, grande o pequeña, nos acerca a la meta.</p>
+          <p>¿Por qué la meta es de {euros(meta.objetivo)}? Stripe, la plataforma de pago, cobra una pequeña comisión por cada donación (en torno al 1,5 % más 0,25 €). Los {euros(meta.objetivo - meta.necesario)} de más cubren esas comisiones, para que lleguen íntegros los {euros(meta.necesario)} que cuesta la edición.</p>
           <p>El contador se actualiza solo poco después de cada donación.</p>
           <div className="actions">
             <a className="button buttonLight" href={meta.enlace}>Donar a este proyecto <ArrowIcon /></a>

@@ -7,6 +7,9 @@ import campanas from "../../data/campanas.json";
 import { site } from "./site";
 
 export type Progreso = {
+  /** Lo que cuesta el proyecto, sin comisiones. */
+  necesario: number;
+  /** La meta que se muestra: lo necesario más las comisiones de Stripe. */
   objetivo: number;
   recaudado: number;
   donaciones: number;
@@ -23,6 +26,7 @@ export function progreso(slug: keyof typeof campanas): Progreso {
     ? (JSON.parse(readFileSync(archivo, "utf8")) as { recaudado: number; donaciones: number })
     : { recaudado: config.otrasAportaciones, donaciones: 0 };
   return {
+    necesario: config.necesario,
     objetivo: config.objetivo,
     recaudado: datos.recaudado,
     donaciones: datos.donaciones,

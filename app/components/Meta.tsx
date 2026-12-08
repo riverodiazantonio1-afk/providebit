@@ -4,7 +4,7 @@ import { ArrowIcon } from "./icons";
 
 type Props = Progreso & { titulo: string; className?: string };
 
-export function Meta({ titulo, objetivo, recaudado, donaciones, porcentaje, enlace, className }: Props) {
+export function Meta({ titulo, necesario, objetivo, recaudado, donaciones, porcentaje, enlace, className }: Props) {
   return (
     <div className={className ? `meta ${className}` : "meta"}>
       <p className="metaLabel">Recaudado</p>
@@ -26,6 +26,7 @@ export function Meta({ titulo, objetivo, recaudado, donaciones, porcentaje, enla
         <span>{porcentaje} % de la meta</span>
         {donaciones > 0 && <span>{donaciones} {donaciones === 1 ? "donación" : "donaciones"}</span>}
       </p>
+      <p className="metaNote">{euros(necesario)} para la edición + {euros(objetivo - necesario)} de comisiones de Stripe</p>
       <a className="button buttonPrimary metaButton" href={enlace}>Donar a este proyecto <ArrowIcon /></a>
     </div>
   );
