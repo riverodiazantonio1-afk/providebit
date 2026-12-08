@@ -3,11 +3,18 @@
 import { Sello } from "./Sello";
 import type { EmblemName } from "./Emblem";
 
-type Props = { title: string; text: string; sello?: EmblemName; aside?: React.ReactNode };
+type Props = {
+  title: string;
+  text: string;
+  sello?: EmblemName;
+  aside?: React.ReactNode;
+  /** "noche": noche lisa, sin la foto de Abraham. "napoles": Nápoles antigua bajo el velo de noche (campaña de Don Dolindo). */
+  variant?: "noche" | "napoles";
+};
 
-export function PageHeader({ title, text, sello, aside }: Props) {
+export function PageHeader({ title, text, sello, aside, variant }: Props) {
   return (
-    <header className="pageHeader">
+    <header className={variant ? `pageHeader pageHeader--${variant}` : "pageHeader"}>
       <div className="pageHeaderMain">
         <h1>{title}</h1>
         <p className="pageHeaderText">{text}</p>

@@ -103,6 +103,8 @@ están en la rama `emblemas-generados`, carpeta `design/ilustraciones/`.
 - **`PageHeader`**: cabecera de las páginas interiores sobre la foto nocturna, con un
   sello grande (`sello`) o la credencial (`aside`).
 - **`Emblem`**: emblema suelto, decorativo (`aria-hidden`).
+- **`Meta`**: tarjeta de campaña (recaudado, barra, botón). Datos en `data/campanas.json`.
+- **Fondo de la campaña de Don Dolindo**: Nápoles en su época (`napoles.jpg`, foto de archivo de dominio público; fuente en `napoles.txt`). En su página, bajo el velo de noche (`PageHeader variant="napoles"`); en la portada, casi borrada bajo el papel. No uses la foto de Abraham para la campaña.
 
 ## Composición
 

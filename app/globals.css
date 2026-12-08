@@ -570,3 +570,25 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .campanaHome .metaBar { flex: 1 1 160px; background: rgba(243, 239, 230, .25); border-color: rgba(243, 239, 230, .45); }
 .campanaHome a { color: var(--paper); font-weight: 600; }
 .metaNote { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; line-height: 1.45; }
+
+/* ---------- Campaña prioritaria en la portada: Don Dolindo ---------- */
+.campana { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; background: var(--paper-light); border-block: 1px solid var(--line); }
+.campanaArtwork { background: var(--paper); }
+.campanaText { display: grid; gap: var(--space-5); max-width: 560px; }
+.campanaText h2, .campanaText p { margin: 0; }
+.campanaText > p:not(.lead) { color: var(--ink-muted); }
+.campanaMeta { width: 100%; max-width: 460px; background: var(--paper); }
+.campanaMore { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); color: var(--brown); font-weight: 600; }
+@media (max-width: 860px) {
+  .campana { grid-template-columns: 1fr; }
+  .campanaArtwork { max-width: 420px; }
+}
+
+/* Cabeceras propias de la campaña: noche lisa o Nápoles antigua bajo el velo de noche */
+.pageHeader--noche { background: var(--night); }
+.pageHeader--napoles { background: linear-gradient(var(--veil), var(--veil)), linear-gradient(rgba(16, 20, 44, .35), rgba(16, 20, 44, .35)), url('/images/napoles.jpg') center 40% / cover no-repeat var(--night); }
+/* En la portada, Nápoles apenas asoma bajo el papel, como un grabado antiguo */
+.campana--napoles { background: linear-gradient(rgba(251, 249, 244, .88), rgba(251, 249, 244, .88)), url('/images/napoles.jpg') center / cover no-repeat var(--paper-light); }
+@media (max-width: 560px) {
+  .campanaArtwork { max-width: 280px; }
+}

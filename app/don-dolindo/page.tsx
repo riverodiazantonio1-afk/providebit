@@ -30,6 +30,7 @@ export default function DonDolindo() {
         title="Los cuatro Evangelios, comentados por Don Dolindo."
         text={`La primera obra de la Editorial Providebit. Necesitamos ${euros(meta.necesario)} para que esta edición salga a la luz.`}
         aside={<Meta titulo={titulo} {...meta} className="pageHeaderMeta" />}
+        variant={existsSync(join(process.cwd(), "public/images/napoles.jpg")) ? "napoles" : "noche"}
       />
 
       <section className="section etapa intro">
