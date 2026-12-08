@@ -225,7 +225,7 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .missionGrid p { max-width: 430px; color: var(--paper); }
 
 /* La noche de Abraham (Gn 15,5): la constelación abre la sección */
-.missionSky { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 90px); align-items: center; margin: 0 0 clamp(var(--space-8), 8vw, 110px); }
+.missionSky { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 90px); align-items: center; margin: 0 0 clamp(var(--space-8), 8vw, 110px); }
 .missionSky img { display: block; width: 100%; height: auto; }
 .missionSky blockquote { border-top-color: var(--divider-on-dark); color: var(--paper); }
 .missionSky cite { color: var(--accent-on-dark); }
@@ -535,3 +535,7 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
   .wayEmblem { width: 56px; height: 56px; }
   .credencialFree small { display: none; }
 }
+
+/* Misión: la lámina de Abraham bajo las estrellas, sobre la noche */
+.missionArtwork { max-width: 440px; background: var(--paper-light); border-color: transparent; }
+.missionSky blockquote { font-size: clamp(22px, 2.2vw, 30px); }

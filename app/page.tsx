@@ -97,8 +97,8 @@ export default function Home() {
           <div className="introHead">
             <h2>Conocer la Palabra, confiar en ella y ponerla por obra.</h2>
             <figure className="artwork introArtwork">
-              <img src="/images/abraham-noche.jpg" alt="Abraham, de pie junto a su tienda, mira el cielo estrellado." width="752" height="1012" />
-              <figcaption>«Abraham creyó al Señor, y se le contó como justicia.» <cite>(Gn 15,6)</cite></figcaption>
+              <img src="/images/dios-proveera.jpg" alt="Abraham, anciano, sube al monte con el brazo sobre el hombro de Isaac, que carga la leña; al fondo, el carnero." width="832" height="1088" />
+              <figcaption>«Dios proveerá el cordero para el holocausto, hijo mío.» <cite>(Gn 22,8)</cite></figcaption>
             </figure>
           </div>
           <div className="introText">
@@ -134,10 +134,12 @@ export default function Home() {
       <section className="section etapa mission">
         <Sello name="estrella" tilt={-4} className="etapaSello" />
         {/* La noche de Abraham: «Mira al cielo y cuenta las estrellas» */}
-        <figure className="missionSky">
-          <img src="/emblemas/constelacion.svg" alt="" width="700" height="440" />
+        <div className="missionSky">
+          <figure className="artwork missionArtwork">
+            <img src="/images/abraham-noche.jpg" alt="Abraham, de pie junto a su tienda, mira el cielo estrellado." width="752" height="1012" />
+          </figure>
           <blockquote>«Mira al cielo y cuenta las estrellas, si puedes contarlas. Así será tu descendencia.»<cite>(Gn 15,5)</cite></blockquote>
-        </figure>
+        </div>
         <div className="missionGrid">
           <article>
             <h2><span>Misión:</span> formar y acompañar</h2>
