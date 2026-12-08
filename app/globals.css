@@ -136,7 +136,8 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 }
 
 /* Proyectos */
-.projects { padding-top: clamp(var(--space-9), 10vw, 125px); }
+.projects { padding-top: clamp(var(--space-9), 10vw, 125px); padding-bottom: clamp(var(--space-8), 7vw, 96px); }
+.intro { border-top: 1px solid var(--line); }
 .projectGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
 .project { display: flex; flex-direction: column; background: var(--paper-light); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
 .projectImage { overflow: hidden; }
@@ -181,10 +182,17 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 }
 
 /* La asociación */
-.introGrid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(42px, 9vw, 145px); align-items: start; }
-.introGrid p:not(.lead) { font-size: 16px; color: var(--ink-muted); }
-.introGrid p + p { margin-top: var(--space-3); }
-.quotePair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px; max-width: 1160px; margin-top: 80px; }
+.introGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(42px, 8vw, 120px); align-items: start; }
+.introHead { display: flex; flex-direction: column; gap: var(--space-7); }
+.introText { padding-top: var(--space-2); }
+.introText .quoteVessel { margin-top: var(--space-8); }
+/* Lámina ilustrada: el mismo marco que la Sagrada Familia */
+.artwork { margin: 0; padding: 18px; background: var(--paper-light); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.artwork img { display: block; width: 100%; height: auto; }
+.artwork figcaption { margin-top: var(--space-4); color: var(--ink); font: italic 400 17px/1.45 var(--font-sans); }
+.artwork figcaption cite { color: var(--brown); font-style: normal; font-size: 14px; letter-spacing: .04em; }
+.introText > p:not(.lead) { font-size: 16px; color: var(--ink-muted); }
+.introText > p + p { margin-top: var(--space-3); }
 /* Citas bíblicas en cursiva, con la referencia abreviada al final */
 blockquote { margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--rule); color: var(--ink); font: italic 400 clamp(20px, 1.8vw, 24px)/1.45 var(--font-sans); }
 blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown); font: normal 400 14px var(--font-sans); letter-spacing: .04em; }
@@ -195,7 +203,6 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 
 @media (max-width: 800px) {
   .introGrid { grid-template-columns: 1fr; }
-  .quotePair { grid-template-columns: 1fr; gap: 25px; margin-top: 55px; }
 }
 
 /* Principios */
@@ -273,6 +280,8 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 /* Donaciones: bloque de color de marca */
 .support { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, .8fr); gap: clamp(45px, 10vw, 150px); padding-block: clamp(var(--space-9), 11vw, 145px); background: var(--brown); color: var(--paper); }
 .support h2 { max-width: 640px; }
+.supportHead { display: flex; flex-direction: column; gap: var(--space-7); }
+.supportZarza { width: min(100%, 440px); aspect-ratio: 4.3; color: var(--gold-light); }
 .supportContent { max-width: 520px; }
 .supportContent p { margin-bottom: 18px; color: var(--paper); }
 .supportContent .supportLead { font: 400 var(--text-lead)/1.5 var(--font-sans); }

@@ -2,6 +2,11 @@ import { ProjectCard, type Project } from "./components/ProjectCard";
 import { SectionHeading } from "./components/SectionHeading";
 import { ArrowIcon } from "./components/icons";
 import { Emblem, type EmblemName } from "./components/Emblem";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+// La lámina de Gn 22,8 se muestra solo cuando el archivo existe (se está generando).
+const hasMoriah = existsSync(join(process.cwd(), "public/images/dios-proveera.png"));
 import { site } from "./lib/site";
 
 const projects: Project[] = [
@@ -82,18 +87,23 @@ export default function Home() {
       {/* La asociación */}
       <section className="section intro" id="asociacion">
         <div className="introGrid">
-          <h2>Conocer la Palabra, confiar en ella y ponerla por obra.</h2>
-          <div>
+          <div className="introHead">
+            <h2>Conocer la Palabra, confiar en ella y ponerla por obra.</h2>
+            {hasMoriah && (
+            <figure className="artwork introArtwork">
+              <img src="/images/dios-proveera.png" alt="Abraham e Isaac suben juntos al monte Moriah; al fondo, el carnero enredado en la zarza." width="832" height="1088" />
+              <figcaption>«Dios proveerá el cordero para el holocausto, hijo mío.» <cite>(Gn 22,8)</cite></figcaption>
+            </figure>
+            )}
+          </div>
+          <div className="introText">
             <p className="lead">Providebit acoge y respalda iniciativas que ayudan a conocer a Dios, amarle y vivir de acuerdo con su Palabra.</p>
             <p>Abraham confió en el Señor, obedeció a su palabra y la puso por obra. Fue padre de innumerables naciones y sigue siendo nuestro padre en la fe, extendida hoy por los cinco continentes.</p>
             <p>Creemos que el fruto pastoral verdadero nace de ese mismo camino: escuchar a Dios, conocer su Palabra, recibir de Él la fuerza y obrar en consecuencia. No buscamos ser atractivos por nosotros mismos ni perseguimos un fin económico; queremos transmitir el amor de Dios a las gentes.</p>
-          </div>
-        </div>
-        <div className="quotePair">
-          <blockquote>«Dios proveerá el cordero para el holocausto, hijo mío.»<cite>(Gn 22,8)</cite></blockquote>
-          <div className="quoteVessel">
-            <img src="/emblemas/vasija.svg" alt="" width="120" height="160" />
-            <blockquote>«Llevamos este tesoro en vasijas de barro, para que se vea que un poder tan extraordinario viene de Dios y no de nosotros.»<cite>(2 Co 4,7)</cite></blockquote>
+            <div className="quoteVessel">
+              <img src="/emblemas/vasija.svg" alt="" width="120" height="160" />
+              <blockquote>«Llevamos este tesoro en vasijas de barro, para que se vea que un poder tan extraordinario viene de Dios y no de nosotros.»<cite>(2 Co 4,7)</cite></blockquote>
+            </div>
           </div>
         </div>
       </section>
@@ -177,7 +187,11 @@ export default function Home() {
 
       {/* Donaciones */}
       <section className="section support" id="hacer-posible">
-        <h2>Haz posible estos proyectos.</h2>
+        <div className="supportHead">
+          <h2>Haz posible estos proyectos.</h2>
+          {/* La zarza: la llamada que pone en camino (Éx 3,2) */}
+          <Emblem name="zarza" className="supportZarza" />
+        </div>
         <div className="supportContent">
           <p className="supportLead">Si alguna de estas iniciativas resuena en tu corazón, tu aportación puede ayudar a que dé su primer paso.</p>
           <p>También puedes contactar con nosotros para ofrecer tiempo, conocimientos, contactos o cualquier otro tipo de ayuda. Estamos aquí para escucharte.</p>
