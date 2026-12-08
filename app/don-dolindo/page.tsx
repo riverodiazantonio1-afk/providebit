@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "../components/PageHeader";
 import { Meta } from "../components/Meta";
+import { Lecturas } from "../components/Lecturas";
 import { Sello } from "../components/Sello";
 import { ArrowIcon } from "../components/icons";
 import { euros, progreso } from "../lib/campanas";
@@ -150,6 +151,15 @@ export default function DonDolindo() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Para saber más */}
+      <section className="section lecturasSection" id="saber-mas">
+        <div className="lecturasHead">
+          <h2>Para conocerlo mejor.</h2>
+          <p>Artículos y noticias sobre su vida, su mensaje y su causa de beatificación, publicados en medios católicos.</p>
+        </div>
+        <Lecturas />
       </section>
 
       <section className="section support">
