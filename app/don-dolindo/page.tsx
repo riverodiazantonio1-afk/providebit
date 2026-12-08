@@ -35,6 +35,27 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og-don-dolindo.jpg"] },
 };
 
+// Fechas contrastadas con las Acta Apostolicae Sedis, Cathopedia, ACI Stampa y la archidiócesis de Nápoles.
+const historia = [
+  { year: "1882", text: "Nace en Nápoles el 6 de octubre, en una familia numerosa que pasa hambre." },
+  { year: "1905", text: "Es ordenado sacerdote en la Congregación de la Misión." },
+  { year: "1907", text: "Primera acusación ante el Santo Oficio y primera suspensión. En 1910 es rehabilitado." },
+  { year: "1921", text: "Segunda suspensión, que dura dieciséis años. En ella empieza a meditar y comentar la Escritura." },
+  { year: "1930", text: "Comienza a publicarse su comentario a la Sagrada Escritura, con el seudónimo Dain Cohenel." },
+  { year: "1937", text: "Rehabilitación definitiva: vuelve a ejercer plenamente su sacerdocio." },
+  { year: "1940", text: "Su comentario entra en el Índice «hasta que se corrija». Él se somete con humildad." },
+  { year: "1970", text: "Muere en Nápoles el 19 de noviembre, tras años de parálisis." },
+  { year: "2021", text: "La archidiócesis de Nápoles se hace cargo de su causa como Siervo de Dios." },
+];
+
+// Lo que nos une a Don Dolindo.
+const razones = [
+  { title: "Una fe que era un gozo.", text: "Sufrió mucho y nunca desconfió de la bondad de Dios. Amó el sufrimiento y se abandonó en sus manos: «Jesús, ocúpate tú»." },
+  { title: "La pasión por formar a otros.", text: "Fundó la Obra de Dios y un apostolado de la prensa para llevar la Palabra a todos. Es lo mismo que buscamos en Providebit." },
+  { title: "Los carismas del Espíritu.", text: "Vivió con naturalidad los dones del Espíritu Santo, que entendía como fruto de su sacerdocio y no como privilegio de santos. Nos une a él nuestra cercanía a la Renovación Carismática." },
+  { title: "Una paz que sigue llegando.", text: "Miles de personas rezan su acto de abandono en todo el mundo y siguen acudiendo a su tumba. Queremos que también se le conozca en español." },
+];
+
 export default function DonDolindo() {
   return (
     <main>
@@ -45,6 +66,7 @@ export default function DonDolindo() {
         variant={existsSync(join(process.cwd(), "public/images/napoles.jpg")) ? "napoles" : "noche"}
       />
 
+      {/* Su vida */}
       <section className="section etapa intro">
         <Sello name="contenidos" tilt={6} className="etapaSello" />
         <div className="introGrid">
@@ -56,11 +78,59 @@ export default function DonDolindo() {
             </figure>
           </div>
           <div className="introText">
-            <p className="lead">Don Dolindo Ruotolo fue un sacerdote de Nápoles que dedicó buena parte de su vida a comentar la Sagrada Escritura, página a página, para que cualquiera pudiera meditarla.</p>
-            <p>Muchos lo conocen por su acto de abandono, «Jesús, ocúpate tú». Ese mismo abandono confiado en Dios atraviesa sus comentarios: no son un estudio frío, sino una lectura orante que lleva a la vida.</p>
-            <p>Queremos empezar la Editorial Providebit con su comentario a los cuatro Evangelios: Mateo, Marcos, Lucas y Juan. Es la puerta de entrada a su obra y al corazón del Evangelio.</p>
+            <p className="lead">Dolindo Ruotolo nació en Nápoles en 1882, el quinto de once hermanos. Su padre le puso ese nombre por la Virgen Dolorosa, y el dolor lo acompañó desde niño.</p>
+            <p>En casa faltaban la comida, la ropa y el calzado, y el padre, severo hasta la crueldad, castigaba a sus hijos con dureza. Dolindo no se volvió contra Dios: en 1905 fue ordenado sacerdote.</p>
+            <p>Después llegaron las acusaciones. Pasó casi veinte años suspendido, examinado una y otra vez, sin salir nunca de la Iglesia. «Me siento como sumergido en la Pasión de Jesús… ¡Pero yo perdono y bendigo!», escribió entonces.</p>
+            <p>Murió en Nápoles el 19 de noviembre de 1970, tras años de parálisis. Su tumba, en la iglesia de San Giuseppe dei Vecchi, sigue recibiendo a quienes buscan en él la paz que dio a tantas almas.</p>
           </div>
         </div>
+      </section>
+
+      {/* Su historia, por fechas */}
+      <section className="section historia">
+        <h2>Una vida probada, una fe que no se rompió.</h2>
+        <ol className="historiaLista">
+          {historia.map((h) => (
+            <li key={h.year}>
+              <span className="historiaYear">{h.year}</span>
+              <p>{h.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* La obra y la edición crítica */}
+      <section className="section etapa intro obra">
+        <Sello name="palabra" tilt={-5} className="etapaSello" />
+        <div className="introGrid">
+          <div className="obraHead">
+            <h2>Un comentario discutido, que merece una edición cuidada.</h2>
+            <blockquote className="obraCita">«Mil oraciones no valen lo que un solo acto de abandono confiado: recordadlo bien.»<cite>Acto de abandono</cite></blockquote>
+          </div>
+          <div className="introText">
+            <p className="lead">Su comentario a toda la Sagrada Escritura, «Psicología, comentario, meditación», nació de unas meditaciones sobre el Génesis que sus oyentes copiaban a mano. Llegó a ocupar treinta y tres volúmenes.</p>
+            <p>No es un estudio académico, sino una lectura orante, escrita para que cualquiera pudiera meditar la Palabra y dejarse transformar por ella.</p>
+            <p>También fue muy discutido. En 1940 el Santo Oficio lo incluyó en el Índice de libros prohibidos «hasta que se corrija», y Don Dolindo lo aceptó con obediencia: el decreto deja constancia de que «se sometió humildemente». El Índice dejó de tener valor jurídico en 1966.</p>
+            <p>Por eso queremos una edición crítica en condiciones: el texto fiel, bien traducido y acompañado de notas que lo sitúen en su tiempo y a la luz de lo que hoy enseña la Iglesia sobre la Escritura.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Por qué lo hacemos */}
+      <section className="section mission porque">
+        <div className="porqueHead">
+          <h2>Por qué nos llama Don Dolindo.</h2>
+          <p>Con varios amigos ya difundimos su novena del abandono. Ahora queremos ir más allá y dar a conocer a este sacerdote que tanta paz dio a las almas.</p>
+        </div>
+        <div className="missionGrid">
+          {razones.map((r) => (
+            <article key={r.title}>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="porqueCierre">La Casa Mariana Editrice, que custodia su obra, nos ha cedido los derechos para publicarla en español. Empezamos por su comentario a los cuatro Evangelios.</p>
       </section>
 
       <section className="section support">
