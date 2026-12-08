@@ -2,7 +2,7 @@
 // public/campanas/<campaña>.json, que la web lee al compilarse.
 //
 // Cuenta los pagos completados con el enlace de pago de Stripe de la campaña
-// («enlacePago») y les suma «otrasAportaciones» (transferencias, efectivo…).
+// («paymentLinkId», o se busca por la URL de «enlacePago») y les suma «otrasAportaciones» (transferencias, efectivo…).
 // Necesita la variable STRIPE_KEY: una clave restringida de Stripe con permiso
 // de solo lectura en «Checkout Sessions» y «Payment Links». Sin ella, o sin
 // enlace de pago, solo cuenta «otrasAportaciones».
@@ -45,7 +45,7 @@ await mkdir(new URL("../public/campanas/", import.meta.url), { recursive: true }
 async function recaudado(campana) {
   let cents = 0;
   let donaciones = 0;
-  const id = await idDelEnlace(campana.enlacePago);
+  const id = campana.paymentLinkId || (await idDelEnlace(campana.enlacePago));
   for await (const s of listar("checkout/sessions", { payment_link: id, status: "complete" })) {
     if (s.payment_status !== "paid" || s.currency !== campana.moneda) continue;
     cents += s.amount_total;

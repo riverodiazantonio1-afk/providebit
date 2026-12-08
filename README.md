@@ -64,7 +64,8 @@ pagos completados con el enlace de pago de cada campaña (`enlacePago`) más
 Requisitos:
 
 1. En Stripe, un **enlace de pago propio de la campaña** («el cliente elige el importe»,
-   redirigiendo a `https://providebit.es/agradecimiento-donacion/`). Su URL va en `enlacePago`.
+   redirigiendo a `https://providebit.es/agradecimiento-donacion/`). Su URL va en `enlacePago`
+   y su id (`plink_…`) en `paymentLinkId`.
 2. Una **clave restringida** de Stripe con permiso de *lectura* en «Checkout Sessions» y
    «Payment Links», guardada en GitHub como secreto `STRIPE_KEY`
    (Settings → Secrets and variables → Actions).
