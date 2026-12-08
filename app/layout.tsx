@@ -15,11 +15,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Providebit | Asociación Cultural",
-    description: "Proyectos que echan raíces.",
-    images: ["/og.png"],
+    description: "Proyectos apostólicos que ayudan a conocer la Palabra de Dios, ponerla por obra y transmitir su amor.",
+    siteName: "Providebit",
+    locale: "es_ES",
     type: "website",
+    // Plantilla: scripts/og/home.html (se regenera con scripts/og.mjs).
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Providebit: proyectos apostólicos que echan raíces." }],
   },
-  twitter: { card: "summary_large_image", title: "Providebit", description: "Proyectos que echan raíces.", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
 };
 
 // Estructura común a todas las páginas: menú, contenido, pie y aviso de cookies.

@@ -21,6 +21,18 @@ const imagen = existsSync(join(process.cwd(), "public/images/don-dolindo.jpg"))
 export const metadata: Metadata = {
   title: "Los Evangelios de Don Dolindo | Providebit",
   description: `Ayúdanos a editar el comentario de Don Dolindo Ruotolo a los cuatro Evangelios. Meta: ${euros(meta.objetivo)}.`,
+  alternates: { canonical: "/don-dolindo/" },
+  openGraph: {
+    title: "Los cuatro Evangelios, comentados por Don Dolindo",
+    description: "La primera obra de la Editorial Providebit. Ayúdanos a hacerla posible.",
+    url: "/don-dolindo/",
+    siteName: "Providebit",
+    locale: "es_ES",
+    type: "website",
+    // Plantilla: scripts/og/don-dolindo.html (se regenera con scripts/og.mjs).
+    images: [{ url: "/og-don-dolindo.jpg", width: 1200, height: 630, alt: "Don Dolindo Ruotolo y Nápoles antigua: los cuatro Evangelios, comentados por Don Dolindo." }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-don-dolindo.jpg"] },
 };
 
 export default function DonDolindo() {
