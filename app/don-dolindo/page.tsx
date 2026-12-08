@@ -15,7 +15,7 @@ const meta = progreso("don-dolindo");
 
 // La lámina de Don Dolindo se añade en public/images/don-dolindo.jpg; hasta entonces, una foto de lectura.
 const imagen = existsSync(join(process.cwd(), "public/images/don-dolindo.jpg"))
-  ? { src: "/images/don-dolindo.jpg", alt: "Don Dolindo Ruotolo, sacerdote napolitano, con los Evangelios." }
+  ? { src: "/images/don-dolindo.jpg", alt: "Retrato de Don Dolindo Ruotolo, con sotana, gafas redondas y las manos juntas." }
   : { src: "/images/lectura-formacion.jpg", alt: "" };
 
 export const metadata: Metadata = {
