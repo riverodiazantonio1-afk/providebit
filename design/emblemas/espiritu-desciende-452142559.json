@@ -1,0 +1,13 @@
+{
+ "prompt": "A dove seen from below descending vertically head-down, wings spread wide and symmetrical, tail fanned at the top, a few short straight rays beneath its head. Style: a single flat emblem, solid silhouette in one color (warm gold #B8913F) on a plain off-white background (#F3EFE6). Organic, slightly hand-cut shapes like a linocut or papercut, tapered thorny branches, overlapping parts separated by a thin gap of background color. No gradients, no shading, no outlines, no text, no frame. Centered, generous margin, crisp edges. Christian iconography, elegant and sober, not cartoonish.",
+ "negativo": "text, letters, watermark, logo, signature, deformed hands, extra fingers, blurry, lowres",
+ "modelo": "z-image-turbo (q8)",
+ "semilla": 452142559,
+ "pasos": 9,
+ "tamano": [
+  1024,
+  1024
+ ],
+ "fecha": "2026-12-08",
+ "licencia_modelo": "Z-Image-Turbo (Tongyi-MAI): Apache 2.0"
+}
