@@ -2,6 +2,7 @@ import { Emblem } from "../components/Emblem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "../components/PageHeader";
+import { Credencial } from "../components/Credencial";
 import { ArrowIcon } from "../components/icons";
 import { site } from "../lib/site";
 
@@ -39,6 +40,7 @@ export default function AgradecimientoDonacion() {
       <PageHeader
         title="Gracias por tu donación."
         text="Tu aportación ayuda a que los proyectos que acompaña Providebit den su primer paso. Que Dios te lo pague."
+        aside={<Credencial completed className="heroCredencial" />}
       />
 
       <section className="section thanksNote">
@@ -55,9 +57,8 @@ export default function AgradecimientoDonacion() {
       <section className="section thanksSteps">
         <h2 className="thanksStepsTitle">Y ahora.</h2>
         <div className="serviceGrid">
-          {nextSteps.map((step, index) => (
+          {nextSteps.map((step) => (
             <article className="service" key={step.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </article>
@@ -66,7 +67,13 @@ export default function AgradecimientoDonacion() {
       </section>
 
       <section className="section thanksFollow">
-        <h2>Conoce de cerca lo que haces posible.</h2>
+        <div className="thanksFollowHead">
+          <h2>Conoce de cerca lo que haces posible.</h2>
+          <figure className="artwork thanksArtwork">
+            <img src="/images/sembrador.jpg" alt="Un sembrador esparce la semilla en un campo arado." width="832" height="1088" loading="lazy" />
+            <figcaption>«Salió el sembrador a sembrar.» <cite>(Mt 13,3)</cite></figcaption>
+          </figure>
+        </div>
         <div className="thanksFollowContent">
           <p>Puedes seguir el día a día de algunos de los proyectos en sus propias webs, o volver al inicio para conocerlos todos.</p>
           <div className="actions">

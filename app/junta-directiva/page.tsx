@@ -15,6 +15,7 @@ export default function JuntaDirectiva() {
       <PageHeader
         title="Junta directiva."
         text="Conoce a las personas que sirven y acompañan la misión de Providebit."
+        sello="servicio"
       />
 
       <section className="section boardSection">

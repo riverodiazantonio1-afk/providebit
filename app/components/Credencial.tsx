@@ -10,9 +10,9 @@ const stamps: { name: EmblemName; tilt: number }[] = [
   { name: "esperanza", tilt: -6 },
 ];
 
-type Props = { href: string; className?: string };
+type Props = { href?: string; completed?: boolean; className?: string };
 
-export function Credencial({ href, className }: Props) {
+export function Credencial({ href, completed, className }: Props) {
   return (
     <div className={className ? `credencial ${className}` : "credencial"}>
       <p className="credencialHead">
@@ -24,10 +24,17 @@ export function Credencial({ href, className }: Props) {
           <li key={s.name}><Sello name={s.name} tilt={s.tilt} /></li>
         ))}
         <li>
-          <a className="credencialFree" href={href}>
-            <span>Tu sello</span>
-            <small>Haz posible un proyecto</small>
-          </a>
+          {completed ? (
+            <span className="credencialDone">
+              <Sello name="zarza" tilt={-10} className="selloTuyo" />
+              <span>Tu sello</span>
+            </span>
+          ) : (
+            <a className="credencialFree" href={href}>
+              <span>Tu sello</span>
+              <small>Haz posible un proyecto</small>
+            </a>
+          )}
         </li>
       </ul>
     </div>
