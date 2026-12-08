@@ -608,5 +608,19 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .porque .missionGrid h3 { margin-bottom: var(--space-3); color: var(--accent-on-dark); font: 400 clamp(22px, 2.2vw, 28px)/1.2 "Commissioner Flared", var(--font-sans); }
 .porqueCierre { max-width: 760px; margin: var(--space-9) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--divider-on-dark); color: var(--paper); font-size: 18px; }
 .obraHead { display: grid; gap: var(--space-8); align-content: start; }
-.obraCita { margin: 0; padding-left: var(--space-5); border-left: 2px solid var(--gold); max-width: 460px; color: var(--ink); font: italic 400 clamp(20px, 2vw, 24px)/1.45 var(--font-sans); }
+.obraCita { margin: 0; padding-top: 0; border-top: 0; padding-left: var(--space-5); border-left: 2px solid var(--gold); max-width: 460px; color: var(--ink); font: italic 400 clamp(20px, 2vw, 24px)/1.45 var(--font-sans); }
 .obraCita cite { display: block; margin-top: var(--space-3); color: var(--brown); font-style: normal; font-size: 14px; letter-spacing: .04em; }
+.novena { background: var(--paper-light); border-top: 1px solid var(--line); }
+.novenaGrid { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
+.novenaTriptico { display: block; max-width: 340px; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: 0 18px 40px rgba(27, 30, 43, .14); transform: rotate(-2deg); transition: transform .25s ease, box-shadow .25s ease; }
+.novenaTriptico:hover { transform: rotate(-1deg) translateY(-3px); box-shadow: 0 24px 48px rgba(27, 30, 43, .18); }
+.novenaTriptico img { display: block; width: 100%; height: auto; }
+.novenaText { display: grid; gap: var(--space-5); max-width: 580px; }
+.novenaText h2, .novenaText p { margin: 0; }
+.novenaText > p:not(.lead) { color: var(--ink-muted); }
+.porqueHead a { color: var(--accent-on-dark); }
+@media (max-width: 760px) {
+  .novenaGrid { grid-template-columns: 1fr; }
+  .novenaTriptico { max-width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { .novenaTriptico, .novenaTriptico:hover { transition: none; } }

@@ -52,7 +52,7 @@ const historia = [
 const razones = [
   { title: "Una fe que era un gozo.", text: "Sufrió mucho y nunca desconfió de la bondad de Dios. Amó el sufrimiento y se abandonó en sus manos: «Jesús, ocúpate tú»." },
   { title: "La pasión por formar a otros.", text: "Fundó la Obra de Dios y un apostolado de la prensa para llevar la Palabra a todos. Es lo mismo que buscamos en Providebit." },
-  { title: "Los carismas del Espíritu.", text: "Vivió con naturalidad los dones del Espíritu Santo, que entendía como fruto de su sacerdocio y no como privilegio de santos. Nos une a él nuestra cercanía a la Renovación Carismática." },
+  { title: "Los carismas del Espíritu.", text: "Vivió con sencillez los dones del Espíritu Santo. Estaba convencido de que el Señor actuaba a través de su sacerdocio, no para hacer de él alguien extraordinario, sino para mostrar lo que puede un sacerdote pobre que se deja conducir. Nos une a él nuestra cercanía a la Renovación Carismática." },
   { title: "Una paz que sigue llegando.", text: "Miles de personas rezan su acto de abandono en todo el mundo y siguen acudiendo a su tumba. Queremos que también se le conozca en español." },
 ];
 
@@ -120,7 +120,7 @@ export default function DonDolindo() {
       <section className="section mission porque">
         <div className="porqueHead">
           <h2>Por qué nos llama Don Dolindo.</h2>
-          <p>Con varios amigos ya difundimos su novena del abandono. Ahora queremos ir más allá y dar a conocer a este sacerdote que tanta paz dio a las almas.</p>
+          <p>Con varios amigos ya difundimos su <a href="#novena">novena del abandono</a>. Ahora queremos ir más allá y dar a conocer a este sacerdote que tanta paz dio a las almas.</p>
         </div>
         <div className="missionGrid">
           {razones.map((r) => (
@@ -131,6 +131,25 @@ export default function DonDolindo() {
           ))}
         </div>
         <p className="porqueCierre">La Casa Mariana Editrice, que custodia su obra, nos ha cedido los derechos para publicarla en español. Empezamos por su comentario a los cuatro Evangelios.</p>
+      </section>
+
+      {/* La novena del abandono */}
+      <section className="section etapa novena" id="novena">
+        <Sello name="espiritu" tilt={5} className="etapaSello" />
+        <div className="novenaGrid">
+          <a className="novenaTriptico" href="/descargas/novena-del-abandono.pdf" download>
+            <img src="/images/novena-portada.jpg" alt="Portada del tríptico «Novena del abandono»: Jesús con un cordero en brazos y la jaculatoria «¡Oh Jesús, me abandono en ti, ocúpate tú!»." width="667" height="1414" loading="lazy" />
+          </a>
+          <div className="novenaText">
+            <h2>Reza con nosotros la novena del abandono.</h2>
+            <p className="lead">Es bien sencilla: medita cada día las palabras de Jesús que escribió Don Dolindo y repite durante la jornada «Oh Jesús, ocúpate tú».</p>
+            <blockquote className="obraCita">«Abandonarse significa cerrar plácidamente los ojos del alma, apartar el pensamiento de la tribulación y volverse a mí para que solo yo obre.»<cite>Acto de abandono</cite></blockquote>
+            <p>Hemos preparado un tríptico para imprimir en A4 apaisado, a doble cara, y doblar en tres. Puedes rezarlo solo, en familia o con tu grupo de oración, y regalarlo a quien lo necesite.</p>
+            <div className="actions">
+              <a className="button buttonPrimary" href="/descargas/novena-del-abandono.pdf" download>Descargar la novena (PDF) <ArrowIcon /></a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="section support">
