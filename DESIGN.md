@@ -64,6 +64,7 @@ Siluetas planas en el estilo de la zarza del logo. Se pintan con CSS mask
 | `esperanza` | Ancla y cruz (Heb 6,19) | Principio 5, textos legales |
 | `contenidos`, `formaciones`, `articulos`, `conferencias` | Libro con pluma, manos con vela, rosario, ambón | Formas de servir, proyectos |
 | `estrella` | La promesa de Gn 15,5 | Sello de Misión |
+| `mateo`, `marcos`, `lucas`, `juan` | Tetramorfos: hombre alado, león, toro y águila | Campaña de los Evangelios de Don Dolindo (`Evangelistas`) |
 | `vasija` (dos colores, `<img>`) | Tesoro en vasijas de barro (2 Co 4,7) | La asociación |
 | `constelacion` (oro claro, `<img>`) | Constelación de Abraham | Reserva |
 
@@ -103,6 +104,9 @@ están en la rama `emblemas-generados`, carpeta `design/ilustraciones/`.
 - **`PageHeader`**: cabecera de las páginas interiores sobre la foto nocturna, con un
   sello grande (`sello`) o la credencial (`aside`).
 - **`Emblem`**: emblema suelto, decorativo (`aria-hidden`).
+- **`Evangelistas`**: los cuatro sellos del tetramorfos con su nombre; signo de la campaña de Don Dolindo.
+- **`Meta`**: tarjeta de campaña (recaudado, barra, botón). Datos en `data/campanas.json`.
+- **Cabecera `variant="noche"`**: noche lisa, sin la foto de Abraham, para páginas cuyo signo propio va en la cabecera (la campaña lleva los cuatro sellos).
 
 ## Composición
 

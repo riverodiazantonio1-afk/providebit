@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "../components/PageHeader";
 import { Meta } from "../components/Meta";
+import { Evangelistas } from "../components/Evangelistas";
 import { Sello } from "../components/Sello";
 import { ArrowIcon } from "../components/icons";
 import { euros, progreso } from "../lib/campanas";
@@ -30,7 +31,10 @@ export default function DonDolindo() {
         title="Los cuatro Evangelios, comentados por Don Dolindo."
         text={`La primera obra de la Editorial Providebit. Necesitamos ${euros(meta.necesario)} para que esta edición salga a la luz.`}
         aside={<Meta titulo={titulo} {...meta} className="pageHeaderMeta" />}
-      />
+        variant="noche"
+      >
+        <Evangelistas />
+      </PageHeader>
 
       <section className="section etapa intro">
         <Sello name="contenidos" tilt={6} className="etapaSello" />
