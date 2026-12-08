@@ -595,13 +595,27 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 
 /* ---------- Página de Don Dolindo: historia por fechas y razones ---------- */
 .historia { background: var(--paper-light); border-block: 1px solid var(--line); }
-.historia h2 { max-width: 720px; margin-bottom: var(--space-8); }
-.historiaLista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
-.historiaLista li { display: grid; gap: var(--space-2); padding: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--rule); }
-.historiaYear { color: var(--brown); font: 400 clamp(30px, 3vw, 38px)/1 "Commissioner Flared", var(--font-sans); font-variant-numeric: tabular-nums; }
-.historiaLista p { margin: 0; color: var(--ink-muted); font-size: 16px; }
-@media (max-width: 900px) { .historiaLista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .historiaLista { grid-template-columns: 1fr; } }
+.historia h2 { max-width: 720px; margin-bottom: var(--space-9); }
+/* Línea de la vida: un camino vertical con hitos alternos (una sola columna en móvil) */
+.historia h2 { text-align: center; margin-inline: auto; }
+.historiaLista { position: relative; max-width: 980px; margin: 0 auto; padding: 0; list-style: none; }
+.historiaLista::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 50%; border-left: 2px dotted var(--gold); opacity: .7; }
+.historiaLista li { position: relative; width: 50%; padding: 0 clamp(32px, 5vw, 64px) var(--space-8) 0; text-align: right; }
+.historiaLista li:nth-child(even) { margin-left: 50%; padding: 0 0 var(--space-8) clamp(32px, 5vw, 64px); text-align: left; }
+.historiaLista li:not(:first-child) { margin-top: calc(var(--space-8) * -1.4); }
+.historiaLista li::before { content: ""; position: absolute; top: 10px; right: -9px; width: 16px; height: 16px; border-radius: var(--radius-round); background: var(--paper-light); box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 5px var(--paper-light), inset 0 0 0 8px var(--gold); }
+.historiaLista li:nth-child(even)::before { right: auto; left: -7px; }
+.historiaLista li:last-child { padding-bottom: 0; }
+.historiaYear { display: block; margin-bottom: var(--space-2); color: var(--brown); font: 400 clamp(32px, 3.4vw, 44px)/1 "Commissioner Flared", var(--font-sans); font-variant-numeric: tabular-nums; }
+.historiaLista p { margin: 0 0 0 auto; max-width: 360px; color: var(--ink-muted); font-size: 16px; }
+.historiaLista li:nth-child(even) p { margin: 0; }
+@media (max-width: 760px) {
+  .historia h2 { text-align: left; margin-inline: 0; }
+  .historiaLista::before { left: 7px; }
+  .historiaLista li, .historiaLista li:nth-child(even), .historiaLista li:not(:first-child) { width: auto; margin: 0; padding: 0 0 var(--space-7) 44px; text-align: left; }
+  .historiaLista li::before, .historiaLista li:nth-child(even)::before { left: 0; right: auto; }
+  .historiaLista p, .historiaLista li:nth-child(even) p { margin: 0; }
+}
 .obra .obraHead h2 { max-width: 520px; }
 .porqueHead { display: grid; gap: var(--space-5); max-width: 760px; margin-bottom: var(--space-8); }
 .porqueHead p { color: var(--paper); font: 400 var(--text-lead)/1.5 var(--font-sans); margin: 0; }
