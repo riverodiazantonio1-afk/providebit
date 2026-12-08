@@ -3,7 +3,7 @@
 
 export type EmblemName =
   | "amor" | "palabra" | "espiritu" | "servicio" | "esperanza"
-  | "contenidos" | "formaciones" | "articulos" | "conferencias" | "zarza";
+  | "contenidos" | "formaciones" | "articulos" | "conferencias" | "zarza" | "estrella";
 
 type Props = { name: EmblemName; className?: string };
 

@@ -2,34 +2,39 @@ import { ProjectCard, type Project } from "./components/ProjectCard";
 import { SectionHeading } from "./components/SectionHeading";
 import { ArrowIcon } from "./components/icons";
 import { Emblem, type EmblemName } from "./components/Emblem";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-
-// La lámina de Gn 22,8 se muestra solo cuando el archivo existe (se está generando).
-const hasMoriah = existsSync(join(process.cwd(), "public/images/dios-proveera.png"));
+import { Sello } from "./components/Sello";
+import { Credencial } from "./components/Credencial";
 import { site } from "./lib/site";
 
 const projects: Project[] = [
   {
     title: "Padres Católicos",
+    sello: "amor",
+    selloTilt: -8,
     description: "Contenidos, formación y experiencias para que los padres cultiven un hogar cristiano y una vida interior unida a Jesús.",
     image: "/images/padres.jpg",
     link: { href: "https://padrescatolicos.substack.com", label: "Leer Padres Católicos", platform: "substack" },
   },
   {
     title: "Te receto un Santo",
+    sello: "espiritu",
+    selloTilt: 6,
     description: "Una iniciativa para acercar la vida de los santos de una manera cercana, actual y esperanzadora.",
     image: "/images/sociedad.jpg",
     link: { href: "https://terecetounsanto.com/", label: "Visitar Te receto un Santo", platform: "web" },
   },
   {
     title: "Bajo tu manto",
+    sello: "articulos",
+    selloTilt: -5,
     description: "Objetos de piedad y devoción que acercan la fe a lo cotidiano y ayudan a compartirla con otros.",
     image: "/images/bajo-tu-manto.jpg",
     imagePosition: "center 42%",
   },
   {
     title: "Editorial Providebit",
+    sello: "contenidos",
+    selloTilt: 7,
     description: "Edición de obras que alimentan una vida cristiana profunda, comenzando por Don Dolindo Ruotolo.",
     image: "/images/lectura-formacion.jpg",
   },
@@ -61,15 +66,16 @@ export default function Home() {
           <p className="heroText">Damos sostén a proyectos apostólicos que ayudan a conocer la Palabra de Dios, ponerla por obra y transmitir su amor a los demás.</p>
           <div className="actions">
             <a className="button buttonLight" href="#hacer-posible">Hacer una donación</a>
-            <a className="button buttonGhost" href="/contacto">Contactar</a>
+            <a className="button buttonGhost" href="#proyectos">Ver los proyectos</a>
           </div>
           <p className="heroNote">Asociación cultural sin ánimo de lucro, legalmente constituida en Navarra.</p>
         </div>
-        <a className="scrollCue" href="#proyectos">Proyectos <ArrowIcon direction="down" /></a>
+        <Credencial href="#hacer-posible" className="heroCredencial" />
       </header>
 
       {/* Proyectos */}
-      <section className="section projects" id="proyectos">
+      <section className="section etapa projects" id="proyectos">
+        <Sello name="zarza" tilt={-6} className="etapaSello" />
         <SectionHeading
           title="Proyectos apostólicos en desarrollo."
           text="Cuatro iniciativas que queremos sacar adelante durante el curso 2026–2027."
@@ -85,16 +91,15 @@ export default function Home() {
       </section>
 
       {/* La asociación */}
-      <section className="section intro" id="asociacion">
+      <section className="section etapa intro" id="asociacion">
+        <Sello name="palabra" tilt={5} className="etapaSello" />
         <div className="introGrid">
           <div className="introHead">
             <h2>Conocer la Palabra, confiar en ella y ponerla por obra.</h2>
-            {hasMoriah && (
             <figure className="artwork introArtwork">
-              <img src="/images/dios-proveera.png" alt="Abraham e Isaac suben juntos al monte Moriah; al fondo, el carnero enredado en la zarza." width="832" height="1088" />
-              <figcaption>«Dios proveerá el cordero para el holocausto, hijo mío.» <cite>(Gn 22,8)</cite></figcaption>
+              <img src="/images/abraham-noche.jpg" alt="Abraham, de pie junto a su tienda, mira el cielo estrellado." width="752" height="1012" />
+              <figcaption>«Abraham creyó al Señor, y se le contó como justicia.» <cite>(Gn 15,6)</cite></figcaption>
             </figure>
-            )}
           </div>
           <div className="introText">
             <p className="lead">Providebit acoge y respalda iniciativas que ayudan a conocer a Dios, amarle y vivir de acuerdo con su Palabra.</p>
@@ -109,26 +114,25 @@ export default function Home() {
       </section>
 
       {/* Principios */}
-      <section className="section principles">
+      <section className="section etapa principles">
         <div className="principlesIntro">
           <h2>Una fe que toma forma en la cultura.</h2>
           <p>Queremos dar a otras personas oportunidades reales para conocer la tradición espiritual cristiana, al Dios Amor y todo lo que alimenta la fe.</p>
         </div>
-        <div className="principleList">
-          {principles.map((principle) => (
-            <article className="principle" key={principle.title}>
-              <div>
-                <h3>{principle.title}</h3>
-                <p>{principle.text}</p>
-              </div>
-              <div className="principleMark"><Emblem name={principle.emblem} /></div>
-            </article>
+        <ol className="principleGrid">
+          {principles.map((principle, i) => (
+            <li key={principle.title}>
+              <Sello name={principle.emblem} tilt={[-6, 4, -3, 7, -5][i]} />
+              <h3>{principle.title}</h3>
+              <p>{principle.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Misión y visión */}
-      <section className="section mission">
+      <section className="section etapa mission">
+        <Sello name="estrella" tilt={-4} className="etapaSello" />
         {/* La noche de Abraham: «Mira al cielo y cuenta las estrellas» */}
         <figure className="missionSky">
           <img src="/emblemas/constelacion.svg" alt="" width="700" height="440" />
@@ -147,7 +151,8 @@ export default function Home() {
       </section>
 
       {/* La Sagrada Familia */}
-      <section className="section jose">
+      <section className="section etapa jose">
+        <Sello name="servicio" tilt={6} className="etapaSello" />
         <div>
           <h2>La Sagrada Familia: una obediencia que cambió el mundo.</h2>
           <p className="joseLead">La gran obra de la salvación creció en Nazaret, en el silencio fiel de Jesús, María y José. También las vocaciones pequeñas, vividas con obediencia y formación, pueden dar fruto mucho más allá de lo visible.</p>
@@ -169,19 +174,25 @@ export default function Home() {
       </section>
 
       {/* Formas de servir */}
-      <section className="section services">
+      <section className="section etapa services">
+        <figure className="artwork servicesArtwork">
+          <img src="/images/sembrador.jpg" alt="Un sembrador esparce la semilla en un campo arado; en la esquina, espigas maduras." width="832" height="1088" />
+          <figcaption>«Salió el sembrador a sembrar.» <cite>(Mt 13,3)</cite></figcaption>
+        </figure>
+        <div className="servicesBody">
         <SectionHeading
           title="Una misma misión, obras diversas."
           text="Los proyectos pueden adoptar formas distintas, pero todos buscan dar a conocer a Dios y ayudar a poner su Palabra por obra."
         />
-        <div className="serviceGrid">
+        <ul className="wayList">
           {ways.map((way) => (
-            <article className="service" key={way.title}>
-              <Emblem name={way.emblem} className="serviceEmblem" />
+            <li key={way.title}>
+              <Emblem name={way.emblem} className="wayEmblem" />
               <h3>{way.title}</h3>
               <p>{way.text}</p>
-            </article>
+            </li>
           ))}
+        </ul>
         </div>
       </section>
 
@@ -189,8 +200,7 @@ export default function Home() {
       <section className="section support" id="hacer-posible">
         <div className="supportHead">
           <h2>Haz posible estos proyectos.</h2>
-          {/* La zarza: la llamada que pone en camino (Éx 3,2) */}
-          <Emblem name="zarza" className="supportZarza" />
+          <Credencial href={site.donationUrl} className="supportCredencial" />
         </div>
         <div className="supportContent">
           <p className="supportLead">Si alguna de estas iniciativas resuena en tu corazón, tu aportación puede ayudar a que dé su primer paso.</p>
