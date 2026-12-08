@@ -3,7 +3,11 @@
 import lecturas from "../../data/lecturas-don-dolindo.json";
 import { ArrowIcon } from "./icons";
 
-type Lectura = { url: string; medio: string; idioma: string; fecha: string | null; titulo: string; resumen: string };
+type Lectura = {
+  url: string; medio: string; idioma: string; fecha: string | null; titulo: string; resumen: string;
+  /** Imagen local en public/images/lecturas/ (destacada del artículo o propia). */
+  imagen: string;
+};
 
 const idiomas: Record<string, string> = { es: "", it: "En italiano", en: "En inglés" };
 const fecha = (iso: string) =>
@@ -15,6 +19,9 @@ export function Lecturas() {
     <ul className="lecturas">
       {items.map((l) => (
         <li key={l.url}>
+          <a className="lecturaImagen" href={l.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+            <img src={l.imagen} alt="" width="640" height="360" loading="lazy" />
+          </a>
           <p className="lecturaMeta">
             <span>{l.medio}</span>
             {l.fecha && <time dateTime={l.fecha}>{fecha(l.fecha)}</time>}
