@@ -2,7 +2,12 @@
 #
 # Además, cada 15 minutos consulta en Stripe lo recaudado en las campañas
 # (scripts/campanas.mjs) y, solo si ha cambiado, vuelve a publicar la web para
-# que los contadores de donaciones estén al día. Necesita el secreto STRIPE_KEY
+# que los contadores de donaciones estén al día. Como GitHub retrasa o se salta a
+# menudo las tareas programadas, un cron externo (cron-job.org) lanza también
+# este flujo cada 15 minutos por la API con el parámetro «comprobar»: en ese
+# caso, igual que en las programadas, solo se publica si algo ha cambiado.
+# Lanzado a mano desde la pestaña Actions, publica siempre.
+# Necesita el secreto STRIPE_KEY
 # (Settings → Secrets and variables → Actions): una clave restringida de Stripe
 # con permiso de lectura en «Checkout Sessions» y «Payment Links».
 name: Publicar en GitHub Pages
@@ -11,6 +16,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      comprobar:
+        description: "Publicar solo si ha cambiado lo recaudado"
+        type: boolean
+        default: false
   schedule:
     - cron: "*/15 * * * *"
 
@@ -40,13 +50,13 @@ jobs:
           STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
         run: node scripts/campanas.mjs
 
-      # En las ejecuciones programadas solo se publica si algún total ha cambiado
+      # En las ejecuciones programadas (o con «comprobar») solo se publica si algún total ha cambiado
       # respecto a lo que hay ahora mismo en la web.
       - name: ¿Hay que publicar?
         id: cambio
         run: |
           publicar=true
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.comprobar }}" = "true" ]; then
             publicar=false
             for f in public/campanas/*.json; do
               online=$(curl -fsS "https://providebit.es/campanas/$(basename "$f")" || echo "")
