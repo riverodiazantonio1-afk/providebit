@@ -189,6 +189,10 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 blockquote { margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--rule); color: var(--ink); font: italic 400 clamp(20px, 1.8vw, 24px)/1.45 var(--font-sans); }
 blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown); font: normal 400 14px var(--font-sans); letter-spacing: .04em; }
 
+/* Vasija de barro junto a 2 Co 4,7: el tesoro (oro) en la vasija */
+.quoteVessel { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+.quoteVessel img { display: block; width: 100%; height: auto; }
+
 @media (max-width: 800px) {
   .introGrid { grid-template-columns: 1fr; }
   .quotePair { grid-template-columns: 1fr; gap: 25px; margin-top: 55px; }
@@ -204,12 +208,13 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .principle h3 { margin: 0 0 4px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
 .principle p { color: var(--ink-muted); font-size: 15px; line-height: 1.55; }
 /* Sello circular: radius-round es el radio del sello en la marca */
-.principleMark { display: grid; place-items: center; width: 70px; height: 70px; padding: 7px; border: 1px solid var(--gold); border-radius: var(--radius-round); color: var(--brown); font: 500 13px/1.1 var(--font-display); text-align: center; white-space: nowrap; }
+.principleMark { display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid var(--gold); border-radius: var(--radius-round); color: var(--gold); }
+.principleMark .emblem { width: 62%; height: 62%; }
 
 @media (max-width: 800px) {
   .principlesIntro { grid-template-columns: 1fr; gap: 15px; }
   .principle { grid-template-columns: 1fr 65px; }
-  .principleMark { width: 58px; height: 58px; font-size: 12px; }
+  .principleMark { width: 60px; height: 60px; }
 }
 @media (max-width: 500px) {
   .principle { grid-template-columns: 1fr; }
@@ -226,8 +231,14 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .missionGrid h2 { margin: var(--space-2) 0 var(--space-4); font-size: clamp(28px, 3vw, 38px); }
 .missionGrid p { max-width: 430px; color: var(--paper); }
 
+/* La noche de Abraham (Gn 15,5): la constelación abre la sección */
+.missionSky { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 90px); align-items: center; margin: 0 0 clamp(var(--space-8), 8vw, 110px); }
+.missionSky img { display: block; width: 100%; height: auto; }
+.missionSky blockquote { border-top-color: var(--divider-on-dark); color: var(--paper); }
+.missionSky cite { color: var(--accent-on-dark); }
+
 @media (max-width: 800px) {
-  .missionGrid { grid-template-columns: 1fr; }
+  .missionGrid, .missionSky { grid-template-columns: 1fr; }
 }
 
 /* La Sagrada Familia */
@@ -254,7 +265,8 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .services { background: var(--paper-light); border-top: 1px solid var(--line); }
 .serviceGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); }
 .service { padding: var(--space-6); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.service span { display: block; color: var(--brown); font-size: 12px; font-weight: 500; letter-spacing: .1em; }
+.service > span:not(.emblem) { display: block; color: var(--brown); font-size: 12px; font-weight: 500; letter-spacing: .1em; }
+.serviceEmblem { width: 56px; height: 56px; color: var(--gold); }
 .service h3 { margin: var(--space-5) 0 var(--space-2); }
 .service p { max-width: 28ch; font-size: 15px; color: var(--ink-muted); }
 
@@ -285,7 +297,9 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 /* Página de agradecimiento por donación */
 .thanksNote { padding-block: clamp(56px, 7vw, 90px); padding-inline: var(--gutter-wide); }
 .thanksNote .lead { max-width: 640px; font-style: italic; }
-.thanksSignature { font: 500 24px/1.2 var(--font-display); letter-spacing: -.005em; }
+.thanksSign { display: flex; gap: var(--space-4); align-items: center; margin-top: var(--space-6); }
+.thanksSign .emblem { width: 96px; height: 48px; color: var(--gold); }
+.thanksSignature { margin: 0; font: 500 24px/1.2 var(--font-display); letter-spacing: -.005em; }
 .thanksSignature span { display: block; margin-top: 6px; color: var(--brown); font: 400 12px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; }
 .thanksStepsTitle { margin-bottom: var(--space-6); font: 500 var(--text-heading)/1.25 var(--font-display); letter-spacing: -.005em; }
 .thanksSteps { background: var(--paper-light); border-block: 1px solid var(--line); }
@@ -411,3 +425,6 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 @media (max-width: 800px) {
   .cookieBanner { flex-direction: column; align-items: flex-start; }
 }
+
+/* Emblemas de la marca: silueta pintada con el color del texto (CSS mask) */
+.emblem { display: block; flex: none; background: currentColor; -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; }

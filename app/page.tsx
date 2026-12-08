@@ -1,6 +1,7 @@
 import { ProjectCard, type Project } from "./components/ProjectCard";
 import { SectionHeading } from "./components/SectionHeading";
 import { ArrowIcon } from "./components/icons";
+import { Emblem, type EmblemName } from "./components/Emblem";
 import { site } from "./lib/site";
 
 const projects: Project[] = [
@@ -29,19 +30,19 @@ const projects: Project[] = [
   },
 ];
 
-const principles = [
-  { title: "La civilización del amor", text: "Cristo ha venido a traer al mundo la paz y el amor verdaderos.", mark: "Amor" },
-  { title: "La transmisión del Evangelio", text: "La fe recibida se comparte: es lo único que puede sanar el mundo.", mark: "Palabra" },
-  { title: "El poder del Espíritu Santo", text: "Él capacita y sostiene a quienes están llamados a servir.", mark: "Espíritu" },
-  { title: "Capacitar a los agentes pastorales", text: "Padres, sacerdotes, laicos y consagrados llamados a formar a otros.", mark: "Servicio" },
-  { title: "Todo lo bueno nos pertenece", text: "Rescatamos lo bueno de todo esfuerzo humano y lo traemos hacia Cristo.", mark: "Esperanza" },
+const principles: { title: string; text: string; emblem: EmblemName }[] = [
+  { title: "La civilización del amor", text: "Cristo ha venido a traer al mundo la paz y el amor verdaderos.", emblem: "amor" },
+  { title: "La transmisión del Evangelio", text: "La fe recibida se comparte: es lo único que puede sanar el mundo.", emblem: "palabra" },
+  { title: "El poder del Espíritu Santo", text: "Él capacita y sostiene a quienes están llamados a servir.", emblem: "espiritu" },
+  { title: "Capacitar a los agentes pastorales", text: "Padres, sacerdotes, laicos y consagrados llamados a formar a otros.", emblem: "servicio" },
+  { title: "Todo lo bueno nos pertenece", text: "Rescatamos lo bueno de todo esfuerzo humano y lo traemos hacia Cristo.", emblem: "esperanza" },
 ];
 
-const ways = [
-  { title: "Contenidos", text: "Para conocer y meditar la Palabra de Dios." },
-  { title: "Formaciones", text: "Para vivir la propia vocación con mayor hondura." },
-  { title: "Artículos religiosos", text: "Signos sencillos que acerquen a Dios a la vida cotidiana." },
-  { title: "Conferencias y eventos", text: "Encuentros que reúnan, formen y envíen." },
+const ways: { title: string; text: string; emblem: EmblemName }[] = [
+  { title: "Contenidos", text: "Para conocer y meditar la Palabra de Dios.", emblem: "contenidos" },
+  { title: "Formaciones", text: "Para vivir la propia vocación con mayor hondura.", emblem: "formaciones" },
+  { title: "Artículos religiosos", text: "Signos sencillos que acerquen a Dios a la vida cotidiana.", emblem: "articulos" },
+  { title: "Conferencias y eventos", text: "Encuentros que reúnan, formen y envíen.", emblem: "conferencias" },
 ];
 
 
@@ -90,7 +91,10 @@ export default function Home() {
         </div>
         <div className="quotePair">
           <blockquote>«Dios proveerá el cordero para el holocausto, hijo mío.»<cite>(Gn 22,8)</cite></blockquote>
-          <blockquote>«Llevamos este tesoro en vasijas de barro, para que se vea que un poder tan extraordinario viene de Dios y no de nosotros.»<cite>(2 Co 4,7)</cite></blockquote>
+          <div className="quoteVessel">
+            <img src="/emblemas/vasija.svg" alt="" width="120" height="160" />
+            <blockquote>«Llevamos este tesoro en vasijas de barro, para que se vea que un poder tan extraordinario viene de Dios y no de nosotros.»<cite>(2 Co 4,7)</cite></blockquote>
+          </div>
         </div>
       </section>
 
@@ -107,7 +111,7 @@ export default function Home() {
                 <h3>{principle.title}</h3>
                 <p>{principle.text}</p>
               </div>
-              <div className="principleMark" aria-hidden="true">{principle.mark}</div>
+              <div className="principleMark"><Emblem name={principle.emblem} /></div>
             </article>
           ))}
         </div>
@@ -115,6 +119,11 @@ export default function Home() {
 
       {/* Misión y visión */}
       <section className="section mission">
+        {/* La noche de Abraham: «Mira al cielo y cuenta las estrellas» */}
+        <figure className="missionSky">
+          <img src="/emblemas/constelacion.svg" alt="" width="700" height="440" />
+          <blockquote>«Mira al cielo y cuenta las estrellas, si puedes contarlas. Así será tu descendencia.»<cite>(Gn 15,5)</cite></blockquote>
+        </figure>
         <div className="missionGrid">
           <article>
             <h2><span>Misión:</span> formar y acompañar</h2>
@@ -158,6 +167,7 @@ export default function Home() {
         <div className="serviceGrid">
           {ways.map((way) => (
             <article className="service" key={way.title}>
+              <Emblem name={way.emblem} className="serviceEmblem" />
               <h3>{way.title}</h3>
               <p>{way.text}</p>
             </article>

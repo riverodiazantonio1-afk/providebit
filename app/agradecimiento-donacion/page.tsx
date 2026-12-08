@@ -1,3 +1,4 @@
+import { Emblem } from "../components/Emblem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "../components/PageHeader";
@@ -42,10 +43,13 @@ export default function AgradecimientoDonacion() {
 
       <section className="section thanksNote">
         <p className="lead">Encomendamos tus intenciones en nuestra oración.</p>
-        <p className="thanksSignature">
-          Antonio Rivero Díaz
-          <span>Presidente de la Asociación Cultural Providebit</span>
-        </p>
+        <div className="thanksSign">
+          <Emblem name="zarza" />
+          <p className="thanksSignature">
+            Antonio Rivero Díaz
+            <span>Presidente de la Asociación Cultural Providebit</span>
+          </p>
+        </div>
       </section>
 
       <section className="section thanksSteps">
