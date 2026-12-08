@@ -584,20 +584,11 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
   .campanaArtwork { max-width: 420px; }
 }
 
-/* Los cuatro evangelistas: cuatro sellos en fila */
-.evangelistas { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
-.evangelistas li { display: grid; justify-items: center; gap: var(--space-2); }
-.evangelistas .sello { --size: 64px; }
-.evangelistas li > span:last-child { color: var(--ink-muted); font-size: 13px; letter-spacing: .04em; }
-
-/* Cabecera de noche lisa (campaña): sin foto, con los sellos en oro claro */
+/* Cabeceras propias de la campaña: noche lisa o Nápoles antigua bajo el velo de noche */
 .pageHeader--noche { background: var(--night); }
-.pageHeader--noche .evangelistas { margin-top: var(--space-8); }
-.pageHeader--noche .evangelistas .sello { background: var(--night); color: var(--gold-light); box-shadow: inset 0 0 0 1.5px var(--gold-light), inset 0 0 0 5px var(--night), inset 0 0 0 6px var(--gold-light); }
-.pageHeader--noche .evangelistas li > span:last-child { color: var(--paper); }
-.evangelistas { display: grid; grid-template-columns: repeat(4, max-content); }
+.pageHeader--napoles { background: linear-gradient(var(--veil), var(--veil)), linear-gradient(rgba(16, 20, 44, .35), rgba(16, 20, 44, .35)), url('/images/napoles.jpg') center 40% / cover no-repeat var(--night); }
+/* En la portada, Nápoles apenas asoma bajo el papel, como un grabado antiguo */
+.campana--napoles { background: linear-gradient(rgba(251, 249, 244, .88), rgba(251, 249, 244, .88)), url('/images/napoles.jpg') center / cover no-repeat var(--paper-light); }
 @media (max-width: 560px) {
-  .evangelistas { grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
-  .evangelistas .sello { --size: 56px; }
   .campanaArtwork { max-width: 280px; }
 }

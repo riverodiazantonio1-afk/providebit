@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ProjectCard, type Project } from "./components/ProjectCard";
 import { SectionHeading } from "./components/SectionHeading";
 import { ArrowIcon } from "./components/icons";
@@ -5,11 +7,13 @@ import { Emblem, type EmblemName } from "./components/Emblem";
 import { Sello } from "./components/Sello";
 import { Credencial } from "./components/Credencial";
 import { Meta } from "./components/Meta";
-import { Evangelistas } from "./components/Evangelistas";
 import { site } from "./lib/site";
 import { progreso } from "./lib/campanas";
 
 const dolindo = progreso("don-dolindo");
+
+// Fondo de la campaña: Nápoles en tiempos de Don Dolindo (foto de archivo, dominio público).
+const napoles = existsSync(join(process.cwd(), "public/images/napoles.jpg"));
 
 const projects: Project[] = [
   {
@@ -80,7 +84,7 @@ export default function Home() {
       </header>
 
       {/* Campaña prioritaria: la primera edición de la Editorial */}
-      <section className="section etapa campana" id="don-dolindo">
+      <section className={napoles ? "section etapa campana campana--napoles" : "section etapa campana"} id="don-dolindo">
         <Sello name="contenidos" tilt={-5} className="etapaSello" />
         <figure className="artwork campanaArtwork">
           <img src="/images/don-dolindo.jpg" alt="Retrato de Don Dolindo Ruotolo, con sotana, gafas redondas y las manos juntas." width="832" height="1088" />
@@ -90,7 +94,6 @@ export default function Home() {
           <h2>Los cuatro Evangelios, comentados por Don Dolindo.</h2>
           <p className="lead">Es la primera obra de la Editorial Providebit y nuestro proyecto prioritario este curso.</p>
           <p>Don Dolindo Ruotolo, sacerdote de Nápoles, comentó la Sagrada Escritura página a página para que cualquiera pudiera meditarla. Queremos empezar por su comentario a los cuatro Evangelios.</p>
-          <Evangelistas />
           <Meta titulo="los Evangelios de Don Dolindo" {...dolindo} className="campanaMeta" />
           <a className="campanaMore" href="/don-dolindo/">Conocer el proyecto <ArrowIcon /></a>
         </div>

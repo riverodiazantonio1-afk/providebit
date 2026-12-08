@@ -8,19 +8,16 @@ type Props = {
   text: string;
   sello?: EmblemName;
   aside?: React.ReactNode;
-  /** Algo más bajo el texto (p. ej. los sellos de los evangelistas). */
-  children?: React.ReactNode;
-  /** "noche": fondo de noche liso, sin la foto de Abraham. */
-  variant?: "noche";
+  /** "noche": noche lisa, sin la foto de Abraham. "napoles": Nápoles antigua bajo el velo de noche (campaña de Don Dolindo). */
+  variant?: "noche" | "napoles";
 };
 
-export function PageHeader({ title, text, sello, aside, children, variant }: Props) {
+export function PageHeader({ title, text, sello, aside, variant }: Props) {
   return (
     <header className={variant ? `pageHeader pageHeader--${variant}` : "pageHeader"}>
       <div className="pageHeaderMain">
         <h1>{title}</h1>
         <p className="pageHeaderText">{text}</p>
-        {children}
       </div>
       {aside ?? (sello && <Sello name={sello} tilt={-6} className="pageHeaderSello" />)}
     </header>
