@@ -12,22 +12,38 @@ app/
   contacto/             # Página y formulario de contacto
   junta-directiva/      # Página de la junta directiva (lista de miembros al principio del archivo)
   aviso-legal/, politica-privacidad/, politica-cookies/   # Páginas legales
-  components/           # Piezas reutilizables (menú, pie, cookies, cabeceras, tarjeta de proyecto, iconos)
+  tokens.css            # Tokens del sistema de diseño (generado: npm run tokens)
+  components/           # Piezas reutilizables (menú, pie, cookies, cabeceras, tarjeta de proyecto, iconos, sellos y credencial)
   lib/
     site.ts             # Datos de la asociación (correo, NIF, dirección) y enlaces del menú
     legal.tsx           # Textos de las páginas legales
 public/                 # Imágenes y recursos estáticos (incluye CNAME con el dominio)
   brand/                # Logos oficiales en SVG (del sistema de diseño)
   fonts/                # Fuente de la marca: Commissioner (texto, cursiva y Flared para titulares)
+  emblemas/             # Emblemas dorados en SVG (se pintan con CSS mask)
+  images/               # Fotos de proyectos y láminas ilustradas
+design/                 # tokens.json y selección de emblemas
+scripts/                # build-tokens.mjs y vectorización de emblemas
+docs/MEJORAS.md         # Historial de mejoras de diseño
 .github/workflows/      # Publicación automática en GitHub Pages
 ```
 
 ### Sistema de diseño
 
-Colores, tipografías, espaciados y radios siguen el sistema de diseño de Providebit
-(https://claude.ai/artifact/UzEo8SLkMSLKefmbydhz2h). Los tokens están como variables
-CSS al principio de `app/globals.css`, con los mismos nombres (`--cream`, `--brown`,
-`--ink`, `--space-*`, `--radius-*`…). Usa siempre esas variables, no colores sueltos.
+La web sigue el sistema de diseño de Providebit
+(https://claude.ai/artifact/UzEo8SLkMSLKefmbydhz2h): paleta Noche de Abraham,
+tipografía Commissioner, emblemas dorados y láminas ilustradas.
+
+- **[`DESIGN.md`](DESIGN.md)**: reglas visuales, emblemas, láminas y componentes de la credencial.
+- **[`PRODUCT.md`](PRODUCT.md)**: para quién es la web y qué debe conseguir.
+- **[`docs/MEJORAS.md`](docs/MEJORAS.md)**: historial de mejoras y decisiones.
+
+Los tokens viven en `design/tokens.json`; `npm run tokens` genera `app/tokens.css`
+(`--paper`, `--night`, `--gold`, `--brown`, `--space-*`, `--radius-*`…). Usa siempre
+esas variables, no colores sueltos.
+
+Piezas de la credencial: `app/components/Sello.tsx`, `Credencial.tsx`, `Emblem.tsx` y
+`PageHeader.tsx`. Emblemas en `public/emblemas/` (cómo se regeneran: `scripts/emblemas/`).
 
 ### Cambios habituales
 
