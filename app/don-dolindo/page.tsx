@@ -130,7 +130,7 @@ export default function DonDolindo() {
             </article>
           ))}
         </div>
-        <p className="porqueCierre">La Casa Mariana Editrice, que custodia su obra, nos ha cedido los derechos para publicarla en español. Empezamos por su comentario a los cuatro Evangelios.</p>
+        <p className="porqueCierre">Queremos publicar su obra en español, empezando por su comentario a los cuatro Evangelios.</p>
       </section>
 
       {/* La novena del abandono */}
