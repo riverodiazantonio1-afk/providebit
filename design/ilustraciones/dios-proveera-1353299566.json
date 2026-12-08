@@ -1,0 +1,13 @@
+{
+ "prompt": "Genesis 22:8, God will provide: an old bearded patriarch Abraham and his young son Isaac walking together up the slope of Mount Moriah, Isaac carrying a bundle of firewood tied on his back, Abraham's arm resting tenderly over his son's shoulder. In the background a ram caught by its horns in a golden thorny bush. Dawn sky with a few stars still visible. Peaceful, no knife, no altar, no fire. Style: devotional Christian illustration, fine brown ink line drawing like a delicate engraving, clean thin even contour lines, flat color fills without shading in ochre gold #B8913F, warm clay brown #8B5E40 and deep night navy blue #1C2140, large areas left as warm cream paper #F3EFE6. Decorative thin golden thorny branches with small leaves. Elegant, serene, sober, classic holy-card composition, gentle faces with calm expressions. No text, no letters, no banners, no scrolls, no inscriptions, no frame, no border, no signature.",
+ "negativo": "text, letters, words, banner, scroll, inscription, watermark, signature, logo, knife, blood, fire altar, violence, deformed hands, extra fingers, blurry, lowres",
+ "modelo": "z-image-turbo (q8)",
+ "semilla": 1353299566,
+ "pasos": 9,
+ "tamano": [
+  832,
+  1088
+ ],
+ "fecha": "2026-12-08",
+ "licencia_modelo": "Z-Image-Turbo (Tongyi-MAI): Apache 2.0"
+}

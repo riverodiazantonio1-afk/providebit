@@ -1,0 +1,13 @@
+{
+ "prompt": "Genesis 15:5: the old patriarch Abraham standing outside his desert tent at night, seen from behind or in profile, looking up at a vast deep night-blue sky filled with countless small golden stars. Wide composition, the starry sky dominating the upper two thirds, the tent and figure small at the bottom. Style: devotional Christian illustration, fine brown ink line drawing like a delicate engraving, clean thin even contour lines, flat color fills without shading in ochre gold #B8913F, warm clay brown #8B5E40 and deep night navy blue #1C2140, large areas left as warm cream paper #F3EFE6. Decorative thin golden thorny branches with small leaves. Elegant, serene, sober, classic holy-card composition, gentle faces with calm expressions. No text, no letters, no banners, no scrolls, no inscriptions, no frame, no border, no signature.",
+ "negativo": "text, letters, words, banner, scroll, inscription, watermark, signature, logo, knife, blood, fire altar, violence, deformed hands, extra fingers, blurry, lowres",
+ "modelo": "z-image-turbo (q8)",
+ "semilla": 1164101917,
+ "pasos": 9,
+ "tamano": [
+  832,
+  1088
+ ],
+ "fecha": "2026-12-08",
+ "licencia_modelo": "Z-Image-Turbo (Tongyi-MAI): Apache 2.0"
+}
