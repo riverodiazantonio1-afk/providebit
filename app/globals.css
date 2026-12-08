@@ -552,3 +552,21 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
 .selloTuyo { --size: 62% !important; color: var(--brown); box-shadow: inset 0 0 0 1.5px var(--brown), inset 0 0 0 5px var(--paper-light), inset 0 0 0 6px var(--brown); }
 .thanksFollowHead { display: flex; flex-direction: column; gap: var(--space-7); }
 .thanksArtwork { max-width: 360px; }
+
+/* ---------- Campañas: tarjeta de meta con barra de progreso ---------- */
+.meta { display: grid; gap: var(--space-3); width: min(100%, 360px); padding: var(--space-7); background: var(--paper-light); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); }
+.metaLabel { margin: 0; color: var(--brown); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.metaAmount { margin: 0; font: 600 clamp(34px, 4vw, 44px)/1.1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.metaAmount span { display: block; margin-top: var(--space-1); color: var(--ink-muted); font-size: 17px; font-weight: 400; }
+.metaBar { height: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; }
+.metaBar span { display: block; height: 100%; min-width: 6px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: inherit; }
+.metaStats { display: flex; justify-content: space-between; gap: var(--space-3); margin: 0; color: var(--ink-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.metaButton { justify-content: center; margin-top: var(--space-2); }
+.meta :focus-visible { outline-color: var(--focus); }
+.pageHeaderMeta { flex: 0 0 auto; width: 340px; max-width: 100%; align-self: center; transform: rotate(-1deg); }
+.metaButton, .metaStats span { white-space: nowrap; }
+.campanaHome { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid rgba(243, 239, 230, .45); }
+.campanaHome p { margin: 0 !important; }
+.campanaHome .metaBar { flex: 1 1 160px; background: rgba(243, 239, 230, .25); border-color: rgba(243, 239, 230, .45); }
+.campanaHome a { color: var(--paper); font-weight: 600; }
+.metaNote { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; line-height: 1.45; }
