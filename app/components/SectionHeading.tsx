@@ -1,14 +1,11 @@
-// Encabezado de sección: etiqueta y título a la izquierda, texto breve a la derecha.
+// Encabezado de sección (componente EncabezadoWeb): título a la izquierda, texto breve a la derecha.
 
-type Props = { label: string; title: string; text: string };
+type Props = { title: string; text: string };
 
-export function SectionHeading({ label, title, text }: Props) {
+export function SectionHeading({ title, text }: Props) {
   return (
     <div className="sectionHeading">
-      <div>
-        <p className="sectionLabel">{label}</p>
-        <h2>{title}</h2>
-      </div>
+      <h2>{title}</h2>
       <p>{text}</p>
     </div>
   );

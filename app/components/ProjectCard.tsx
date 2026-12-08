@@ -1,4 +1,6 @@
-import { GlobeIcon, SubstackIcon } from "./icons";
+import { ArrowIcon, GlobeIcon, SubstackIcon } from "./icons";
+import { Sello } from "./Sello";
+import type { EmblemName } from "./Emblem";
 
 export type Project = {
   title: string;
@@ -8,6 +10,9 @@ export type Project = {
   imagePosition?: string;
   /** Si el proyecto ya tiene web, toda la tarjeta enlaza a ella. */
   link?: { href: string; label: string; platform: "substack" | "web" };
+  /** Sello de la credencial estampado sobre la foto. */
+  sello?: EmblemName;
+  selloTilt?: number;
 };
 
 /** Distintivo de la tarjeta según dónde se publique el proyecto. */
@@ -17,11 +22,12 @@ function Badge({ platform }: { platform?: "substack" | "web" }) {
   return <span className="badge pill">En desarrollo</span>;
 }
 
-export function ProjectCard({ title, description, image, imagePosition, link }: Project) {
+export function ProjectCard({ title, description, image, imagePosition, link, sello, selloTilt }: Project) {
   return (
     <article className={link ? "project projectLinked" : "project"}>
       <div className="projectImage">
         <img src={image} alt="" style={{ objectPosition: imagePosition }} />
+        {sello && <Sello name={sello} tilt={selloTilt} className="projectSello" />}
       </div>
 
       <div className="projectBody">
@@ -31,7 +37,7 @@ export function ProjectCard({ title, description, image, imagePosition, link }: 
         <h3>{link ? <a href={link.href} target="_blank" rel="noopener noreferrer">{title}</a> : title}</h3>
         <p>{description}</p>
 
-        {link && <span className="projectMore">{link.label} <span aria-hidden="true">→</span></span>}
+        {link && <span className="projectMore">{link.label} <ArrowIcon /></span>}
       </div>
     </article>
   );

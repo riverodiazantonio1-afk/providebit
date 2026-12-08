@@ -7,7 +7,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
 
   return (
     <main>
-      <PageHeader label="Información legal" title={page.title} text={page.intro} />
+      <PageHeader title={page.title} text={page.intro} sello="esperanza" />
 
       <article className="legalContent">
         <aside className="legalNote">{page.update}</aside>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 14 164 204" fill="#000" fill-rule="evenodd">
+  <!-- Ambón con el libro abierto: la Palabra proclamada a la asamblea -->
+  <!-- libro abierto -->
+  <path d="M100 30c-14-9-34-12-56-10l-4 34c22-2 42 1 60 10 18-9 38-12 60-10l-4-34c-22-2-42 1-56 10z M100 37c-12-7-28-9-46-8l-3 20c18-1 34 2 49 8z M100 37c12-7 28-9 46-8l3 20c-18-1-34 2-49 8z"/>
+  <path d="M60 35h30v2H60z M58 41h32v2H58z M110 35h30v2h-30z M110 41h32v2h-32z" />
+  <!-- tablero inclinado -->
+  <path d="M30 60l140 0 8 16H22z"/>
+  <!-- cuerpo del ambón con paño y cruz -->
+  <path d="M48 80h104l-10 110H58z M100 98c-3 0-4 2-4 4v14H84c-2 0-4 1-4 4s2 4 4 4h12v30c0 2 1 4 4 4s4-2 4-4v-30h12c2 0 4-1 4-4s-2-4-4-4h-12v-14c0-2-1-4-4-4z M60 88l2 8h76l2-8z"/>
+  <!-- base -->
+  <path d="M50 192h100l8 12H42z"/>
+  <path d="M36 206h128v8H36z"/>
+</svg>
