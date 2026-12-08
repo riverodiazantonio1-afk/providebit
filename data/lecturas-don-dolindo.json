@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://www.revistamision.com/tres-maestros-confianza-dios-esperanza-invencible/",
+    "medio": "Revista Misión",
+    "idioma": "es",
+    "fecha": "2026-12-03",
+    "titulo": "Tres maestros de la confianza, esa esperanza invencible",
+    "resumen": "Don Dolindo junto a santa Teresita y san Claudio de la Colombière: su infancia dolorosa, su larga suspensión y su espiritualidad del abandono.",
+    "imagen": "/images/lecturas/mision-maestros.jpg"
+  },
+  {
+    "url": "https://www.ncregister.com/features/the-life-of-don-dolindo",
+    "medio": "National Catholic Register",
+    "idioma": "en",
+    "fecha": "2026-11-19",
+    "titulo": "Learn About the Priest Who Wrote the 'Surrender Prayer'",
+    "resumen": "Su vida, con motivo del nuevo documental de EWTN y de su biografía en inglés: infancia, suspensiones, la Eucaristía y su amistad con el Padre Pío.",
+    "imagen": "/images/lecturas/ncregister.jpg"
+  },
+  {
+    "url": "https://www.religionenlibertad.com/espiritualidad/260901/oracion-don-dolindo-recomendaba-complica-jesus-ocupate_119815.html",
+    "medio": "Religión en Libertad",
+    "idioma": "es",
+    "fecha": "2026-09-01",
+    "titulo": "La oración que don Dolindo recomendaba cuando todo se complica: «Jesús, ocúpate tú»",
+    "resumen": "El acto de abandono como camino de confianza frente a la ansiedad y el afán de controlarlo todo.",
+    "imagen": "/images/lecturas/rl-oracion.jpg"
+  },
+  {
+    "url": "https://www.infocatolica.com/?t=opinion&cod=54859",
+    "medio": "InfoCatólica",
+    "idioma": "es",
+    "fecha": "2026-04-11",
+    "titulo": "Siervo de Dios padre Dolindo Ruotolo",
+    "resumen": "Semblanza de sus sufrimientos y suspensiones, su comentario a toda la Escritura, su relación con el Padre Pío y la devoción ante su tumba.",
+    "imagen": "/images/lecturas/infocatolica.jpg"
+  },
+  {
+    "url": "https://www.acistampa.com/story/27073/don-dolindo-ruotolo-il-padre-pio-di-napoli",
+    "medio": "ACI Stampa",
+    "idioma": "it",
+    "fecha": "2024-11-19",
+    "titulo": "Don Dolindo Ruotolo, il Padre Pio di Napoli",
+    "resumen": "Su tumba en San Giuseppe dei Vecchi, la costumbre de llamar tres veces y los peregrinos que acuden cada día 19.",
+    "imagen": "/images/lecturas/acistampa.jpg"
+  },
+  {
+    "url": "https://lanuovabq.it/it/don-dolindo-la-via-dellobbedienza-e-dellamore",
+    "medio": "La Nuova Bussola Quotidiana",
+    "idioma": "it",
+    "fecha": "2024-11-19",
+    "titulo": "Don Dolindo, la via dell'obbedienza e dell'amore",
+    "resumen": "Sus dos suspensiones, la condena de su comentario a la Escritura, el perdón a quienes le acusaron y su rehabilitación.",
+    "imagen": "/images/lecturas/nbq-obbedienza.jpg"
+  },
+  {
+    "url": "https://www.religionenlibertad.com/personajes/240205/encuentro-fisico-monsenor-pappalardo-don-dolindo-muerto_92197.html",
+    "medio": "Religión en Libertad",
+    "idioma": "es",
+    "fecha": "2024-02-05",
+    "titulo": "El encuentro de monseñor Pappalardo con Don Dolindo… que había muerto 27 años antes",
+    "resumen": "El testimonio de un sacerdote del dicasterio de las Causas de los Santos que asegura haberse encontrado con él en Nápoles en 1997.",
+    "imagen": "/images/lecturas/rl-pappalardo.jpg"
+  },
+  {
+    "url": "https://www.religionenlibertad.com/cultura/230925/padre-pio-don-dolindo-ruotolo-vidas-gemelas-bilocaciones-conversiones-profecias-llagas_75713.html",
+    "medio": "Religión en Libertad",
+    "idioma": "es",
+    "fecha": "2023-09-25",
+    "titulo": "Padre Pío y don Dolindo: vidas gemelas",
+    "resumen": "Las vidas paralelas de los dos sacerdotes, su encuentro en San Giovanni Rotondo y la estima del capuchino por sus escritos.",
+    "imagen": "/images/lecturas/rl-padre-pio.jpg"
+  },
+  {
+    "url": "https://lanuovabq.it/it/don-dolindo-a-jasna-gora-si-prega-per-la-beatificazione",
+    "medio": "La Nuova Bussola Quotidiana",
+    "idioma": "it",
+    "fecha": "2021-11-17",
+    "titulo": "Don Dolindo, a Jasna Góra si prega per la beatificazione",
+    "resumen": "Los primeros pasos de su causa en la archidiócesis de Nápoles en 2021 y la devoción que despierta en Polonia.",
+    "imagen": "/images/lecturas/nbq-causa.jpg"
+  }
+]

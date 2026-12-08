@@ -638,3 +638,25 @@ blockquote cite { display: block; margin-top: var(--space-3); color: var(--brown
   .novenaTriptico { max-width: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { .novenaTriptico, .novenaTriptico:hover { transition: none; } }
+
+/* ---------- Para saber más: lista de artículos ---------- */
+.lecturasSection { border-top: 1px solid var(--line); }
+.lecturasHead { display: grid; gap: var(--space-4); max-width: 680px; margin-bottom: var(--space-8); }
+.lecturasHead h2, .lecturasHead p { margin: 0; }
+.lecturasHead p { color: var(--ink-muted); font: 400 var(--text-lead)/1.5 var(--font-sans); }
+.lecturas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) clamp(24px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.lecturas li { display: grid; gap: var(--space-2); align-content: start; }
+.lecturaImagen { display: block; margin-bottom: var(--space-3); overflow: hidden; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.lecturaImagen img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.lecturas li:hover .lecturaImagen img { transform: scale(1.03); }
+.lecturaMeta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; color: var(--brown); font-size: 13px; letter-spacing: .04em; }
+.lecturaMeta span:first-child { font-weight: 600; }
+.lecturaIdioma { color: var(--ink-muted); }
+.lecturas h3 { margin: 0; font: 400 clamp(19px, 1.7vw, 22px)/1.3 var(--font-sans); }
+.lecturas h3 a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--brown), var(--brown)) 0 100% / 0 1px no-repeat; transition: background-size .25s ease, color .2s ease; }
+.lecturas h3 a:hover { color: var(--brown); background-size: 100% 1px; }
+.lecturas h3 .arrowIcon { display: inline; vertical-align: middle; margin-left: 2px; }
+.lecturas li > p:last-child { margin: 0; color: var(--ink-muted); font-size: 16px; }
+@media (max-width: 1000px) { .lecturas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .lecturas { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lecturas h3 a, .lecturaImagen img { transition: none; } .lecturas li:hover .lecturaImagen img { transform: none; } }

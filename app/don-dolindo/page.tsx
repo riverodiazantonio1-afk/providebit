@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "../components/PageHeader";
 import { Meta } from "../components/Meta";
+import { Lecturas } from "../components/Lecturas";
 import { Sello } from "../components/Sello";
 import { ArrowIcon } from "../components/icons";
 import { euros, progreso } from "../lib/campanas";
@@ -45,7 +46,7 @@ const historia = [
   { year: "1937", text: "Rehabilitación definitiva: vuelve a ejercer plenamente su sacerdocio." },
   { year: "1940", text: "Su comentario entra en el Índice «hasta que se corrija». Él se somete con humildad." },
   { year: "1970", text: "Muere en Nápoles el 19 de noviembre, tras años de parálisis." },
-  { year: "2021", text: "La archidiócesis de Nápoles se hace cargo de su causa como Siervo de Dios." },
+  { year: "2021", text: "La archidiócesis de Nápoles da los primeros pasos de su causa de beatificación." },
 ];
 
 // Lo que nos une a Don Dolindo.
@@ -150,6 +151,15 @@ export default function DonDolindo() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Para saber más */}
+      <section className="section lecturasSection" id="saber-mas">
+        <div className="lecturasHead">
+          <h2>Para conocerlo mejor.</h2>
+          <p>Artículos y noticias sobre su vida, su mensaje y su causa de beatificación, publicados en medios católicos.</p>
+        </div>
+        <Lecturas />
       </section>
 
       <section className="section support">
